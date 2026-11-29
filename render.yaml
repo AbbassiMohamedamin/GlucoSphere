@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: glucosphere-api
+    runtime: docker
+    region: frankfurt
+    plan: standard
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: glucosphere-files
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: glucosphere-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: AUTO_SEED
+        value: "false"
+      - key: CORS_ORIGINS
+        value: https://abbassimohamedamin.github.io
+      - key: MODELS_DIR
+        value: /var/data/models
+      - key: STORAGE_DIR
+        value: /var/data/storage
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_USER
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false
+      - key: NEO4J_REQUIRED
+        value: "true"
+      - key: GROQ_API_KEY
+        sync: false
+
+databases:
+  - name: glucosphere-db
+    region: frankfurt
+    plan: basic-1gb
+    ipAllowList: []

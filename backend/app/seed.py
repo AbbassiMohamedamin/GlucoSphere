@@ -22,7 +22,7 @@ from pathlib import Path
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.config import ROOT
+from app.config import ROOT, settings
 from app.core.security import hash_password
 from app.db.session import SessionLocal, engine
 from app.graph.driver import graph
@@ -605,7 +605,7 @@ def seed_images(db: Session) -> int:
     return added
 
 
-def seed_content(db: Session) -> dict[str, int]:
+def seed_content(db: Session, *, reference_only: bool = False) -> dict[str, int]:
     counts = {"news": 0, "topics": 0, "quiz": 0}
     now = datetime.now(UTC)
 
@@ -621,7 +621,7 @@ def seed_content(db: Session) -> dict[str, int]:
         ))
         counts["news"] += 1
 
-    author = db.scalar(select(User).where(User.role == Role.patient))
+    author = None if reference_only else db.scalar(select(User).where(User.role == Role.patient))
     for index, topic_data in enumerate(TOPICS):
         if db.scalar(select(ForumTopic.id).where(
             ForumTopic.title == topic_data["title"]
@@ -672,7 +672,12 @@ def main() -> None:
     parser.add_argument("--create-tables", action="store_true",
                         help="create tables directly instead of using Alembic")
     parser.add_argument("--skip-graph", action="store_true")
+    parser.add_argument("--reference-only", action="store_true",
+                        help="seed content and knowledge without creating demo accounts")
     args = parser.parse_args()
+
+    if settings.is_production and not args.reference_only:
+        parser.error("production seeding requires --reference-only")
 
     if args.create_tables:
         Base.metadata.create_all(engine)
@@ -692,7 +697,7 @@ def main() -> None:
             )
 
     with SessionLocal() as db:
-        accounts = seed_accounts(db)
+        accounts = {} if args.reference_only else seed_accounts(db)
         seed_questions(db)
 
         # The question bank must exist in the graph before the knowledge seed
@@ -701,13 +706,19 @@ def main() -> None:
             applied = graph.apply_seeds()
             for name, (ok, bad) in applied.items():
                 if bad:
+                    if settings.neo4j_required:
+                        raise RuntimeError(f"{name}: {bad} graph statements failed")
                     logger.error("%s: %d statements FAILED - the knowledge "
                                  "graph is incomplete", name, bad)
                 else:
                     logger.info("%s: %d statements applied", name, ok)
 
-        seed_content(db)
+        seed_content(db, reference_only=args.reference_only)
         seed_images(db)
+        if args.reference_only:
+            graph.close()
+            logger.info("Reference seed complete")
+            return
         seed_primary_patient(db, accounts["patient"])
         seed_demo_patients(db, args.demo_patients)
         assign_patients(db, accounts["clinician"])
