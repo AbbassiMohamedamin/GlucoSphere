@@ -441,7 +441,7 @@ export function Guide() {
         }}
       >
         <span className="gs-bob" style={{ display: "inline-flex" }}><GuideAvatar size={52} /></span>
-        {open ? "Close" : "Need help?"}
+        <span className="gs-guide-label">{open ? "Close" : "Need help?"}</span>
       </button>
     </>
   );

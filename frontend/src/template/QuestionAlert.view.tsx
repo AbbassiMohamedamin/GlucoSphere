@@ -11,7 +11,7 @@ export function QuestionAlertView({ v }: { v: any }) {
         <div style={{ height: "65px", background: "#FFFFFF", borderBottom: "1px solid #DCE3EC" } as CSSProperties} />
         <div style={{ maxWidth: "1240px", width: "100%", margin: "0 auto", padding: "0 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" } as CSSProperties}>
           <div style={{ width: "340px", maxWidth: "80%", height: "40px", borderRadius: "8px", background: "#E6EBF2" } as CSSProperties} />
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px" } as CSSProperties}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "20px" } as CSSProperties}>
             <div style={{ height: "130px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC" } as CSSProperties} />
             <div style={{ height: "130px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC" } as CSSProperties} />
             <div style={{ height: "130px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC" } as CSSProperties} />

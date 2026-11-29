@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 export function SignUpView({ v }: { v: any }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", minHeight: "100vh", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0B1F33", background: "#F5F7FA" } as CSSProperties}>
+    <div className="gs-auth-layout" style={{ display: "flex", flexWrap: "wrap", minHeight: "100vh", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0B1F33", background: "#F5F7FA" } as CSSProperties}>
       <main style={{ flex: "1 1 480px", display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 32px" } as CSSProperties}>
         <form onSubmit={v.submit} noValidate style={{ width: "100%", maxWidth: "460px", display: "flex", flexDirection: "column", gap: "18px", padding: "36px", borderRadius: "16px", background: "#FFFFFF", border: "1px solid #DCE3EC", boxShadow: "0 1px 2px rgba(11,31,51,0.05), 0 16px 40px rgba(11,31,51,0.08)", boxSizing: "border-box", animation: "rise .6s both" } as CSSProperties}>
           <Link to="/" style={{ display: "flex", alignItems: "center", gap: "8px", minHeight: "44px", color: "#0B1F33", textDecoration: "none", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: "800", fontSize: "19px", letterSpacing: "-0.02em" } as CSSProperties}>
@@ -25,7 +25,7 @@ export function SignUpView({ v }: { v: any }) {
             </p>
           </div>
           {v.error}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "14px" } as CSSProperties}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: "14px" } as CSSProperties}>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" } as CSSProperties}>
               <label htmlFor="su-first" style={{ fontSize: "14px", fontWeight: "600" } as CSSProperties}>
                 {"First name"}

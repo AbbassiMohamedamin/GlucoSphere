@@ -171,7 +171,7 @@ export function QuizView({ v }: { v: any }) {
                   ) : null}
                 </div>
               </div>
-              <div role="group" aria-label="Answers" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "12px" } as CSSProperties}>
+              <div role="group" aria-label="Answers" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "12px" } as CSSProperties}>
                 {(v.q.options ?? []).map((o: any, index: number) => (
                   <Fragment key={o.key ?? index}>
                     <button type="button" className="opt" onClick={o.pick} disabled={v.answered} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", minHeight: "58px", padding: "12px 16px", borderRadius: "10px", background: o.bg, color: "#0B1F33", border: `${o.bw} solid ${o.border}`, font: "inherit", fontSize: "16px", fontWeight: "500", textAlign: "left", cursor: "pointer" } as CSSProperties}>

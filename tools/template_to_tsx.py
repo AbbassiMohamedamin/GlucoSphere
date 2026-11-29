@@ -257,7 +257,12 @@ def main() -> None:
     for number, page in PAGES.items():
         body, css = page_source(number)
         tree = Tree()
-        tree.feed(overlay(page, body).strip())
+        markup = overlay(page, body).strip()
+        if page in ("SignIn", "SignUp", "Assistant"):
+            mobile_class = "gs-auth-layout" if page in ("SignIn", "SignUp") else "gs-assistant-layout"
+            markup = markup.replace("<div style=", f'<div class="{mobile_class}" style=', 1)
+        markup = re.sub(r"minmax\((\d+px), 1fr\)", r"minmax(min(100%, \1), 1fr)", markup)
+        tree.feed(markup)
         tree.close()
         emitter = Emitter()
         markup = emitter.children(tree.root, (), "    ")

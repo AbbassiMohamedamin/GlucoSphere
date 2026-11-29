@@ -77,6 +77,48 @@ input, select, textarea {
   background: linear-gradient(90deg, transparent, #8DB8FF, transparent);
   box-shadow: 0 0 18px #8DB8FF; animation: gs-scan 1.8s ease-in-out infinite; }
 
+.gs-menu-toggle { display: none; }
+
+@media (max-width: 850px) {
+  .gs-topbar { gap: 8px !important; padding: 8px 16px !important; }
+  .gs-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid #DCE3EC;
+    border-radius: 8px;
+    background: #F5F7FA;
+    cursor: pointer;
+  }
+  .gs-topbar .gs-account { width: 44px !important; height: 44px !important; }
+  .gs-main-nav { order: 1; flex-basis: 100%; }
+  .gs-main-nav[data-open="false"] { display: none !important; }
+  .gs-main-nav[data-open="true"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 8px;
+    border-top: 1px solid #DCE3EC;
+  }
+}
+
+@media (max-width: 600px) {
+  #root > div > main { padding-inline: 16px !important; }
+  .gs-auth-layout > div { display: none !important; }
+  .gs-auth-layout > main { align-items: flex-start !important; padding-block: 20px !important; min-width: 0; }
+  .gs-auth-layout form { padding: 20px !important; }
+  .gs-assistant-layout > main { gap: 16px !important; padding-block: 16px !important; }
+  .gs-assistant-layout main > section { padding: 16px !important; overflow-wrap: anywhere; }
+  .gs-assistant-layout main > aside { min-width: 0; }
+  .gs-assistant-layout form { flex-wrap: nowrap !important; gap: 4px !important; padding: 4px !important; }
+  .gs-assistant-layout #as-q { flex-basis: 0 !important; min-width: 0; padding-inline: 6px !important; }
+  .gs-assistant-layout form > button { flex-shrink: 0; gap: 4px !important; padding-inline: 7px !important; }
+  .gs-guide-button { right: 12px !important; bottom: max(12px, env(safe-area-inset-bottom)) !important; padding: 2px !important; }
+  .gs-guide-button .gs-guide-label { display: none; }
+  .gs-guide-button svg { width: 44px; height: 44px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .gs-reveal { opacity: 1; transform: none; }

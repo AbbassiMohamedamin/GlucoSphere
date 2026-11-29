@@ -720,7 +720,7 @@ export function LandingView({ v }: { v: any }) {
           <h2 style={{ margin: "0", fontFamily: "'Instrument Serif', serif", fontWeight: "400", fontSize: "clamp(38px, 4vw, 56px)", lineHeight: "1.02", letterSpacing: "-0.015em" } as CSSProperties}>
             {"How it works"}
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "32px" } as CSSProperties}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px" } as CSSProperties}>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "2px solid #C2283A" } as CSSProperties}>
               <span style={{ fontFamily: "'Instrument Serif', serif", fontSize: "56px", lineHeight: "1", color: "#C2283A" } as CSSProperties}>
                 {"01"}

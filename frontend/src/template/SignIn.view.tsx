@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 export function SignInView({ v }: { v: any }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", minHeight: "100vh", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0B1F33", background: "#F5F7FA" } as CSSProperties}>
+    <div className="gs-auth-layout" style={{ display: "flex", flexWrap: "wrap", minHeight: "100vh", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0B1F33", background: "#F5F7FA" } as CSSProperties}>
       <div style={{ flex: "1 1 420px", minHeight: "360px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "28px", padding: "40px", background: "#0B1F33", color: "#FFFFFF" } as CSSProperties}>
         <Link to="/" style={{ display: "flex", alignItems: "center", gap: "8px", minHeight: "44px", color: "#FFFFFF", textDecoration: "none", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: "800", fontSize: "20px", letterSpacing: "-0.02em" } as CSSProperties}>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">

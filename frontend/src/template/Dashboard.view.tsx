@@ -78,7 +78,7 @@ export function DashboardView({ v }: { v: any }) {
             </>
           ) : null}
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px" } as CSSProperties}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "20px" } as CSSProperties}>
           <div className="lift" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "22px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC", boxShadow: "0 1px 2px rgba(11,31,51,0.05)", animation: "rise .5s both" } as CSSProperties}>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" } as CSSProperties}>
               <span style={{ fontSize: "14px", fontWeight: "500", color: "#4B5B6E" } as CSSProperties}>
@@ -253,7 +253,7 @@ export function DashboardView({ v }: { v: any }) {
             </div>
           </section>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" } as CSSProperties}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "24px" } as CSSProperties}>
           <section style={{ display: "flex", flexDirection: "column", padding: "24px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC", boxShadow: "0 1px 2px rgba(11,31,51,0.05)" } as CSSProperties}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" } as CSSProperties}>
               <h2 style={{ margin: "0", fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "19px", letterSpacing: "-0.01em" } as CSSProperties}>

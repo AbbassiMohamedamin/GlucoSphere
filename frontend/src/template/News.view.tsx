@@ -129,7 +129,7 @@ export function NewsView({ v }: { v: any }) {
             </span>
           </div>
         </Link>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" } as CSSProperties}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "20px" } as CSSProperties}>
           {(v.articles ?? []).map((a: any, index: number) => (
             <Fragment key={a.key ?? index}>
               <Link to={a.href} className="lift" style={{ display: "flex", flexDirection: "column", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC", boxShadow: "0 1px 2px rgba(11,31,51,0.05)", color: "#0B1F33", textDecoration: "none", overflow: "hidden" } as CSSProperties}>

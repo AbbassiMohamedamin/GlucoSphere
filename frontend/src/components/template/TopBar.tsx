@@ -1,15 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
 import type { CSSProperties } from "react";
+import { useId, useState } from "react";
 
 import { useAuth } from "@/app/auth";
-
-/**
- * The shared header, ported from the template's app pages verbatim.
- *
- * Nav labels, order and the `.nl` / `.nl.on` classes are the template's. The
- * `Admin` link and the avatar sit outside the `<nav>` exactly as they did, so
- * the nav's `flex-grow: 1` still pushes them to the right edge.
- */
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard" },
@@ -79,16 +72,25 @@ export function BrandMark() {
 
 export function TopBar() {
   const { user, hasRole } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navId = useId();
   const name = user ? `${user.first_name} ${user.last_name[0] ?? ""}.` : "Account";
 
   return (
-    <header style={headerStyle}>
+    <header className="gs-topbar" style={headerStyle}>
       <Link to="/" style={brandStyle}>
         <BrandMark />
         GlucoSphere
       </Link>
 
+      <button type="button" className="gs-menu-toggle" aria-controls={navId}
+        aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+        {menuOpen ? "Close menu" : "Menu"}
+      </button>
       <nav
+        id={navId}
+        className="gs-main-nav"
+        data-open={menuOpen}
         aria-label="Main"
         style={{ display: "flex", flexWrap: "wrap", gap: 2, flexGrow: 1 }}
       >
@@ -97,25 +99,22 @@ export function TopBar() {
             key={item.to}
             to={item.to}
             className={({ isActive }) => (isActive ? "nl on" : "nl")}
-            aria-current={undefined}
+            onClick={() => setMenuOpen(false)}
           >
             {item.label}
           </NavLink>
         ))}
+        {hasRole("admin", "clinician") && (
+          <NavLink to="/admin" className={({ isActive }) => (isActive ? "nl on" : "nl")}
+            onClick={() => setMenuOpen(false)}>
+            Admin
+          </NavLink>
+        )}
       </nav>
-
-      {hasRole("admin", "clinician") && (
-        <NavLink
-          to="/admin"
-          className={({ isActive }) => (isActive ? "nl on" : "nl")}
-        >
-          Admin
-        </NavLink>
-      )}
 
       <Link
         to="/settings"
-        role="img"
+        className="gs-account"
         aria-label={`Account: ${name}`}
         title={user?.email}
         style={avatarStyle}

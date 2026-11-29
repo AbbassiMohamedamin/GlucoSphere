@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 export function AssistantView({ v }: { v: any }) {
   return (
-    <div style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0B1F33", background: "#F5F7FA", minHeight: "100vh" } as CSSProperties}>
+    <div className="gs-assistant-layout" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: "#0B1F33", background: "#F5F7FA", minHeight: "100vh" } as CSSProperties}>
       {v.header}
       <main style={{ maxWidth: "1240px", margin: "0 auto", padding: "32px", display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "flex-start" } as CSSProperties}>
         <section style={{ flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px", padding: "28px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #DCE3EC", boxShadow: "0 1px 2px rgba(11,31,51,0.05)" } as CSSProperties}>

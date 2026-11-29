@@ -86,7 +86,7 @@ export function GameView({ v }: { v: any }) {
             </>
           ) : null}
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" } as CSSProperties}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "24px" } as CSSProperties}>
           <section style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "24px", borderRadius: "16px", background: "#0B2038", border: "1px solid #2A4563" } as CSSProperties}>
             <h2 style={{ margin: "0", fontSize: "18px", fontWeight: "700", color: "#FF8A96" } as CSSProperties}>
               {"Avoid: the fast-sugar gang"}

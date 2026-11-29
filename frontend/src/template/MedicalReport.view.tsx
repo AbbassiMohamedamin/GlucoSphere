@@ -144,7 +144,7 @@ export function MedicalReportView({ v }: { v: any }) {
             {v.formMode ? (
               <>
                 <form onSubmit={v.saveForm} style={{ display: "flex", flexDirection: "column", gap: "18px", animation: "rise .35s both" } as CSSProperties}>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" } as CSSProperties}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "16px" } as CSSProperties}>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px" } as CSSProperties}>
                       <label htmlFor="mr-date" style={{ fontSize: "14px", fontWeight: "600" } as CSSProperties}>
                         {"Date of the report"}
