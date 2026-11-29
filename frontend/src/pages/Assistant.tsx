@@ -76,6 +76,17 @@ export default function Assistant() {
   async function ask(question: string, scanId?: string) {
     const text = question.trim();
     if (!text || streaming) return;
+    if (/^(?:hi|hello|hey|good (?:morning|afternoon|evening))(?:[!.,?]+)?$/i.test(text)) {
+      const userId = nextId();
+      const botId = nextId();
+      setMsgs((all) => [
+        ...all,
+        { kind: "user", id: userId, text },
+        { kind: "bot", id: botId, text: "Hi! How can I help you today?" },
+      ]);
+      setDraft("");
+      return;
+    }
     const history: ChatTurn[] = msgs
       .filter((m): m is Extract<Msg, { kind: "user" | "bot" }> => (m.kind === "user" || m.kind === "bot") && m.id !== "hello" && !("failed" in m && m.failed))
       .map((m): ChatTurn => ({ role: m.kind === "user" ? "user" : "assistant", content: m.text }))
