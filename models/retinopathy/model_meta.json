@@ -1,0 +1,31 @@
+{
+  "arch": "densenet121",
+  "classes": [
+    "No_DR",
+    "Mild",
+    "Moderate",
+    "Severe",
+    "Proliferate_DR"
+  ],
+  "img_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "dropout": 0.4,
+  "hidden": 256,
+  "tta": true,
+  "test_metrics": {
+    "loss": 0.5442,
+    "acc": 0.8175,
+    "f1": 0.6782,
+    "qwk": 0.894,
+    "auc": 0.9435
+  }
+}

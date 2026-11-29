@@ -1,0 +1,83 @@
+/*
+ * Global baseline only.
+ *
+ * Everything visual comes from the template: each page injects its own <style>
+ * block through <PageStyle>, exactly as the standalone template pages did.
+ * Putting those rules here instead would break the pages that reuse class
+ * names like .bob and .ring with different keyframes.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #F5F7FA;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #0B1F33;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input, select, textarea {
+  font: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Motion shared by every page (each page's own CSS still comes from the
+       template). Prefixed gs- so nothing collides with template class names. */
+@keyframes gs-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes gs-pop { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes gs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes gs-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.08); } 30% { transform: scale(1); } 45% { transform: scale(1.04); } }
+@keyframes gs-dots { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@keyframes gs-scan { 0%, 100% { top: 6%; } 50% { top: 88%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { width: 0; } }
+@keyframes line { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+@keyframes ring { 0% { transform: scale(.8); opacity: .6; } 100% { transform: scale(2); opacity: 0; } }
+@keyframes gs-shake { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-6px) rotate(-1.5deg); } 40% { transform: translateX(6px) rotate(1.5deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes gs-zoom { 0% { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes gs-float { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes gs-heart-lost { 0% { transform: scale(1); } 40% { transform: scale(1.4); filter: grayscale(0); } 100% { transform: scale(1); filter: grayscale(1); opacity: .35; } }
+@keyframes gs-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(194, 40, 58, .45); } 50% { box-shadow: 0 0 0 10px rgba(194, 40, 58, 0); } }
+.gs-twist { animation: gs-zoom .5s ease-out both, gs-shake .5s .5s ease-in-out 2; }
+.gs-points { animation: gs-float 1.4s ease-out both; }
+.gs-glow { animation: gs-glow 1.6s ease-in-out infinite; }
+
+#root > div { animation: gs-rise .45s ease-out both; }
+.gs-reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.gs-reveal.gs-in { opacity: 1; transform: none; }
+.gs-bob { animation: gs-bob 3.4s ease-in-out infinite; }
+.gs-beat { animation: gs-beat 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.gs-dot { width: 6px; height: 6px; border-radius: 50%; background: #8493A6; animation: gs-dots 1.2s infinite; }
+.gs-guide-button { transition: transform .15s ease, box-shadow .15s ease; }
+.gs-guide-button:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(11,31,51,.28) !important; }
+.gs-scanline { position: absolute; left: 4%; right: 4%; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #8DB8FF, transparent);
+  box-shadow: 0 0 18px #8DB8FF; animation: gs-scan 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .gs-reveal { opacity: 1; transform: none; }
+}

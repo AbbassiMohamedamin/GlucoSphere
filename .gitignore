@@ -1,0 +1,52 @@
+# Data & models (large binaries - see README for provenance)
+data/
+models/**/*.pkl
+models/**/*.pth
+models/**/*.pt
+models/**/*.onnx
+*.csv
+!ml/fixtures/*.csv
+
+# Template extraction output (regenerate with tools/extract_template.py)
+frontend/.template-src/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Uploads / runtime storage
+storage/
+backend/storage/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Lint/test caches
+.ruff_cache/

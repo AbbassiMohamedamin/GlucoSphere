@@ -1,0 +1,82 @@
+{
+ "fruit": {
+  "title": "Fruit Bowl",
+  "creator": "Suzy Hazelwood",
+  "license": "CC0",
+  "source": "https://stocksnap.io/photo/fruit-bowl-4MUZH41WMD"
+ },
+ "bread": {
+  "title": "White bread",
+  "creator": null,
+  "license": "CC0",
+  "source": "https://www.rawpixel.com/image/6026931/white-bread-free-public-domain-cc0-photo"
+ },
+ "grains": {
+  "title": "2009/365/8 Oatmeal as Experimentation",
+  "creator": "cogdogblog",
+  "license": "CC0",
+  "source": "https://www.flickr.com/photos/37996646802@N01/3180105556"
+ },
+ "legumes": {
+  "title": "Sat09Oct2004Food Libby's - Curry Lentil Soup - 2",
+  "creator": "roland",
+  "license": "CC0",
+  "source": "https://www.flickr.com/photos/35034347371@N01/830693"
+ },
+ "glucose_meter": {
+  "title": "Blood Glucose Meter",
+  "creator": "Alabama Extension",
+  "license": "CC0",
+  "source": "https://www.flickr.com/photos/184594136@N08/53489355703"
+ },
+ "doctor": {
+  "title": "Stethoscope Medical",
+  "creator": "Negative Space",
+  "license": "CC0",
+  "source": "https://stocksnap.io/photo/stethoscope-medical-RAW1RLRTM7"
+ },
+ "pills": {
+  "title": "Skip the Brown Pill",
+  "creator": "cogdogblog",
+  "license": "CC0",
+  "source": "https://www.flickr.com/photos/37996646802@N01/4333880052"
+ },
+ "stress": {
+  "title": "meditation",
+  "creator": "sashameel",
+  "license": "CC0",
+  "source": "https://www.flickr.com/photos/75221149@N00/29662640131"
+ },
+ "eye": {
+  "reused": "eye-screening.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "blood_pressure": {
+  "reused": "home-bp.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "sleep": {
+  "reused": "sleep-and-glucose.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "fibre": {
+  "reused": "fibre-targets.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "walking": {
+  "reused": "topic-walk.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "family": {
+  "reused": "topic-family.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "heat": {
+  "reused": "active-hot-weather.jpg",
+  "note": "credited in seed_media/credits.json"
+ },
+ "sick_day": {
+  "reused": "topic-ill.jpg",
+  "note": "credited in seed_media/credits.json"
+ }
+}

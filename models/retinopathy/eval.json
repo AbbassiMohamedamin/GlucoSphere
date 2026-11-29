@@ -1,0 +1,113 @@
+{
+  "chosen": {
+    "n": 300,
+    "note": "includes training images",
+    "accuracy": 0.8233,
+    "qwk": 0.8838,
+    "macro_f1": 0.6565
+  },
+  "pipelines": {
+    "served: filter, resize, normalise (3-view TTA)": {
+      "accuracy": 0.8233,
+      "qwk": 0.8838,
+      "macro_f1": 0.6565
+    },
+    "served, no TTA": {
+      "accuracy": 0.8367,
+      "qwk": 0.8999,
+      "macro_f1": 0.6823
+    },
+    "wrong: resize then filter": {
+      "accuracy": 0.1967,
+      "qwk": 0.1129,
+      "macro_f1": 0.1206
+    },
+    "wrong: no filter": {
+      "accuracy": 0.4933,
+      "qwk": 0.636,
+      "macro_f1": 0.3578
+    }
+  },
+  "per_class": {
+    "No_DR": {
+      "precision": 0.9130434782608695,
+      "recall": 0.9932432432432432,
+      "f1-score": 0.9514563106796117,
+      "support": 148.0
+    },
+    "Mild": {
+      "precision": 1.0,
+      "recall": 0.26666666666666666,
+      "f1-score": 0.42105263157894735,
+      "support": 30.0
+    },
+    "Moderate": {
+      "precision": 0.7272727272727273,
+      "recall": 0.8780487804878049,
+      "f1-score": 0.7955801104972375,
+      "support": 82.0
+    },
+    "Severe": {
+      "precision": 0.5555555555555556,
+      "recall": 0.625,
+      "f1-score": 0.5882352941176471,
+      "support": 16.0
+    },
+    "Proliferate_DR": {
+      "precision": 0.7142857142857143,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.5263157894736842,
+      "support": 24.0
+    },
+    "accuracy": 0.8233333333333334,
+    "macro avg": {
+      "precision": 0.7820314950749733,
+      "recall": 0.6359250714128762,
+      "f1-score": 0.6565280272694255,
+      "support": 300.0
+    },
+    "weighted avg": {
+      "precision": 0.8359951481690612,
+      "recall": 0.8233333333333334,
+      "f1-score": 0.8024267521399173,
+      "support": 300.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      147,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      9,
+      8,
+      13,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      72,
+      4,
+      2
+    ],
+    [
+      1,
+      0,
+      3,
+      10,
+      2
+    ],
+    [
+      0,
+      0,
+      10,
+      4,
+      10
+    ]
+  ]
+}

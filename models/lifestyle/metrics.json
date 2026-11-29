@@ -1,0 +1,15 @@
+{
+  "tier": "lifestyle",
+  "best_threshold": 0.15499999999999997,
+  "cv_roc_auc_mean": 0.8494337683533073,
+  "cv_roc_auc_std": 0.0076962784618591,
+  "test_roc_auc": 0.8754772079772081,
+  "test_average_precision": 0.5304482096661994,
+  "test_brier": 0.08356160884571473,
+  "test_f1": 0.47953216374269003,
+  "test_recall": 0.8541666666666666,
+  "test_precision": 0.3333333333333333,
+  "positive_rate": 0.12911301859799715,
+  "n_train": 4473,
+  "n_test": 1119
+}

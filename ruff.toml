@@ -1,0 +1,33 @@
+# Root lint config, so `ruff check backend ml tools` applies one set of rules
+# everywhere instead of backend/ and ml/ silently disagreeing.
+
+line-length = 90
+target-version = "py312"
+
+# Without this, `exclude` is ignored for paths passed explicitly on the command
+# line, so `ruff check backend` would still lint the generated migrations.
+force-exclude = true
+
+exclude = [
+  # Alembic writes these; reformatting generated migrations creates noise and
+  # risks editing a revision that has already been applied somewhere.
+  "backend/alembic/versions",
+  "frontend",
+  "notebooks",
+  ".template-src",
+]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+  "B008",  # FastAPI's Depends() in a default is the documented pattern
+]
+
+[lint.per-file-ignores]
+# Tests read better with long, explicit assertion messages.
+"backend/tests/*" = ["E501"]
+# The mapping is a data table; its rows are naturally wide.
+"ml/nhanes_mapping.py" = ["E501"]
+# The template compiler quotes the design markup verbatim; exact-match strings
+# cannot be wrapped without changing what they match.
+"tools/template_*.py" = ["E501"]
