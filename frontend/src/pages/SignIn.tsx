@@ -61,7 +61,7 @@ export default function SignIn() {
         {error === "Invalid credentials" || /401|incorrect|invalid/i.test(error) ? "That email and password do not match. Please try again." : error}
       </p>
     ) : null,
-    demo: (
+    demo: import.meta.env.DEV ? (
       <div style={{ borderTop: "1px solid #E6EBF2", paddingTop: 16, fontSize: 13, color: "#4B5B6E" }}>
         <p style={{ margin: "0 0 8px", fontWeight: 600 }}>Demo accounts (password glucose123)</p>
         {DEMO.map(([role, address]) => (
@@ -77,7 +77,7 @@ export default function SignIn() {
           </div>
         ))}
       </div>
-    ),
+    ) : null,
   };
 
   return (
