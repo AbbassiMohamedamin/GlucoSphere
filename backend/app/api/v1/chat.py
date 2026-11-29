@@ -6,19 +6,21 @@ import json
 import logging
 import uuid
 from collections.abc import Iterator
+from datetime import datetime
 from typing import Literal
 
 import groq
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
 from app.config import settings
+from app.db.base import utcnow
 from app.deps import CurrentUser, DbSession, OwnProfile
 from app.graph.repositories import personalization
 from app.ml.dr_model import CLASS_LABELS
-from app.models import Assessment, DRScan, Tier
+from app.models import Assessment, AssistantConversation, DRScan, Tier
 from app.services import assistant as graph_assistant
 from app.services import guardrails
 from app.services import questions as question_service
@@ -40,6 +42,75 @@ class ChatRequest(BaseModel):
     use_profile: bool = False
     scan_id: uuid.UUID | None = None
     page: str | None = Field(default=None, max_length=60)
+
+
+class SavedMessage(ChatMessage):
+    content: str = Field(min_length=1, max_length=16000)
+
+
+class ConversationInput(BaseModel):
+    messages: list[SavedMessage] = Field(min_length=1, max_length=500)
+
+
+class ConversationSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    title: str
+    updated_at: datetime
+
+
+class ConversationDetail(ConversationSummary):
+    messages: list[SavedMessage]
+
+
+def _owned_conversation(conversation_id: uuid.UUID, db: DbSession, user: CurrentUser) -> AssistantConversation:
+    conversation = db.scalar(select(AssistantConversation).where(
+        AssistantConversation.id == conversation_id, AssistantConversation.owner_id == user.id,
+    ))
+    if conversation is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+    return conversation
+
+
+@router.get("/history", response_model=list[ConversationSummary])
+def list_history(db: DbSession, user: CurrentUser):
+    return db.scalars(select(AssistantConversation)
+                      .where(AssistantConversation.owner_id == user.id)
+                      .order_by(AssistantConversation.updated_at.desc(), AssistantConversation.id)
+                      .limit(100)).all()
+
+
+@router.get("/history/{conversation_id}", response_model=ConversationDetail)
+def get_history(conversation_id: uuid.UUID, db: DbSession, user: CurrentUser):
+    return _owned_conversation(conversation_id, db, user)
+
+
+@router.post("/history", response_model=ConversationDetail, status_code=status.HTTP_201_CREATED)
+def create_history(payload: ConversationInput, db: DbSession, user: CurrentUser):
+    conversation = AssistantConversation(owner_id=user.id)
+    db.add(conversation)
+    return _save_history(conversation, payload, db)
+
+
+@router.put("/history/{conversation_id}", response_model=ConversationDetail)
+def update_history(conversation_id: uuid.UUID, payload: ConversationInput, db: DbSession, user: CurrentUser):
+    return _save_history(_owned_conversation(conversation_id, db, user), payload, db)
+
+
+def _save_history(conversation: AssistantConversation, payload: ConversationInput, db: DbSession):
+    first = next((message.content for message in payload.messages if message.role == "user"), "")
+    conversation.title = " ".join(first.split())[:100] or "Assistant conversation"
+    conversation.messages = [message.model_dump() for message in payload.messages]
+    conversation.updated_at = utcnow()
+    db.commit()
+    return conversation
+
+
+@router.delete("/history/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_history(conversation_id: uuid.UUID, db: DbSession, user: CurrentUser) -> None:
+    db.delete(_owned_conversation(conversation_id, db, user))
+    db.commit()
 
 
 @router.get("/status")

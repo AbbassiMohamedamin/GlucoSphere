@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { streamChat, type ChatTurn } from "@/api/chat";
+import { api, request } from "@/api/client";
 import {
   useAssessment,
   useChatStatus,
@@ -28,6 +29,28 @@ const PROFILE_KEY = "gs.assistant.useProfile";
 const MAX_IMAGE = 12 * 1024 * 1024;
 let counter = 0;
 const nextId = () => `m${++counter}`;
+const WELCOME: Msg = {
+  kind: "bot",
+  id: "hello",
+  text: "Hello. Ask me anything about diabetes: food, activity, readings or how this platform works. " +
+    "You can also press Image to check a photo of the back of your eye.",
+};
+
+interface SavedConversation {
+  id: string;
+  title: string;
+  updated_at: string;
+}
+
+function conversationTurns(messages: Msg[]): ChatTurn[] {
+  return messages.flatMap((message): ChatTurn[] => {
+    if (message.kind === "user") return [{ role: "user", content: message.text }];
+    if (message.kind === "bot" && message.id !== "hello" && !message.failed && message.text) {
+      return [{ role: "assistant", content: message.text }];
+    }
+    return [];
+  });
+}
 
 export default function Assistant() {
   const status = useChatStatus();
@@ -36,15 +59,11 @@ export default function Assistant() {
   const { data: prompts } = useSuggestedPrompts();
   const upload = useUploadScan();
 
-  const [msgs, setMsgs] = useState<Msg[]>([
-    {
-      kind: "bot",
-      id: "hello",
-      text:
-        "Hello. Ask me anything about diabetes: food, activity, readings or how this platform works. " +
-        "You can also press Image to check a photo of the back of your eye.",
-    },
-  ]);
+  const [msgs, setMsgs] = useState<Msg[]>([WELCOME]);
+  const [history, setHistory] = useState<SavedConversation[] | null>(null);
+  const [saved, setSaved] = useState<{ id: string; turns: string } | null>(null);
+  const [historyBusy, setHistoryBusy] = useState(false);
+  const [historyError, setHistoryError] = useState("");
   const [draft, setDraft] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [useProfile, setUseProfile] = useState(() => {
@@ -58,6 +77,9 @@ export default function Assistant() {
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const lastScan = [...msgs].reverse().find((m): m is Extract<Msg, { kind: "scan" }> => m.kind === "scan");
+  const turns = conversationTurns(msgs);
+  const unsaved = turns.length > 0 && JSON.stringify(turns) !== saved?.turns;
+  const conversationBusy = streaming || historyBusy || upload.isPending;
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -73,9 +95,52 @@ export default function Assistant() {
     }
   }
 
+  async function withHistory(action: () => Promise<void>) {
+    setHistoryBusy(true);
+    setHistoryError("");
+    try {
+      await action();
+    } catch (error) {
+      setHistoryError(error instanceof Error ? error.message : "Could not access conversation history.");
+    } finally {
+      setHistoryBusy(false);
+    }
+  }
+
+  function resetConversation() {
+    setMsgs([WELCOME]);
+    setSaved(null);
+    setDraft("");
+    setHistoryError("");
+  }
+
+  function openConversation(id: string) {
+    if (unsaved && !window.confirm("Discard unsaved messages in this conversation?")) return;
+    void withHistory(async () => {
+      const item = await api.get<SavedConversation & { messages: ChatTurn[] }>(`/chat/history/${id}`);
+      setMsgs([WELCOME, ...item.messages.map((turn): Msg => ({
+        kind: turn.role === "user" ? "user" : "bot", text: turn.content, id: nextId(),
+      }))]);
+      setSaved({ id: item.id, turns: JSON.stringify(item.messages) });
+      setDraft("");
+      setHistory(null);
+    });
+  }
+
+  function saveConversation() {
+    void withHistory(async () => {
+      const body = { messages: turns };
+      const item = saved
+        ? await request<SavedConversation>(`/chat/history/${saved.id}`, { method: "PUT", body })
+        : await api.post<SavedConversation>("/chat/history", body);
+      setSaved({ id: item.id, turns: JSON.stringify(turns) });
+      setHistory((items) => items && [item, ...items.filter((entry) => entry.id !== item.id)]);
+    });
+  }
+
   async function ask(question: string, scanId?: string) {
     const text = question.trim();
-    if (!text || streaming) return;
+    if (!text || conversationBusy) return;
     if (/^(?:hi|hello|hey|good (?:morning|afternoon|evening))(?:[!.,?]+)?$/i.test(text)) {
       const userId = nextId();
       const botId = nextId();
@@ -87,10 +152,7 @@ export default function Assistant() {
       setDraft("");
       return;
     }
-    const history: ChatTurn[] = msgs
-      .filter((m): m is Extract<Msg, { kind: "user" | "bot" }> => (m.kind === "user" || m.kind === "bot") && m.id !== "hello" && !("failed" in m && m.failed))
-      .map((m): ChatTurn => ({ role: m.kind === "user" ? "user" : "assistant", content: m.text }))
-      .slice(-10);
+    const recent = turns.slice(-10).map((turn) => ({ ...turn, content: turn.content.slice(0, 4000) }));
     const botId = nextId();
     setMsgs((all) => [...all, { kind: "user", id: nextId(), text }, { kind: "bot", id: botId, text: "" }]);
     setDraft("");
@@ -100,7 +162,7 @@ export default function Assistant() {
     const patch = (fn: (m: Extract<Msg, { kind: "bot" }>) => Partial<Extract<Msg, { kind: "bot" }>>) =>
       setMsgs((all) => all.map((m) => (m.id === botId && m.kind === "bot" ? { ...m, ...fn(m) } : m)));
     try {
-      const done = await streamChat([...history, { role: "user", content: text }], {
+      const done = await streamChat([...recent, { role: "user", content: text }], {
         mode: "health",
         useProfile,
         scanId: scanId ?? lastScan?.scan.id ?? null,
@@ -122,6 +184,7 @@ export default function Assistant() {
   }
 
   function checkImage(file: File) {
+    if (conversationBusy) return;
     if (!file.type.startsWith("image/")) {
       setMsgs((all) => [...all, { kind: "bot", id: nextId(), text: "That file is not an image. Please choose a JPG or PNG photo.", failed: true }]);
       return;
@@ -165,6 +228,7 @@ export default function Assistant() {
   const v = {
     header: <TopBar />,
     controls: (
+      <>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginTop: 6 }}>
         <span
           title={llm ? "Answers are written by an AI model (via Groq) using reviewed facts." : "Answers come from reviewed health facts. No AI model is connected."}
@@ -178,6 +242,47 @@ export default function Assistant() {
           Use my profile for personal answers
         </label>
       </div>
+      <div className="gs-assistant-history">
+        <button type="button" disabled={conversationBusy} aria-expanded={history !== null}
+          onClick={() => history !== null ? setHistory(null) : void withHistory(async () => {
+            setHistory(await api.get<SavedConversation[]>("/chat/history"));
+          })}>
+          History
+        </button>
+        <button type="button" disabled={conversationBusy || !unsaved} onClick={saveConversation}>
+          {saved && !unsaved ? "Saved" : "Save conversation"}
+        </button>
+        <button type="button" disabled={conversationBusy} onClick={() => {
+          if (!unsaved || window.confirm("Discard unsaved messages in this conversation?")) resetConversation();
+        }}>New chat</button>
+      </div>
+      {historyError && <p role="alert">{historyError}</p>}
+      {history !== null && (
+        <section aria-label="Private conversation history">
+          <p>Saved chats are private. Open a chat to continue it with its previous messages.</p>
+          {history.length === 0 ? <p>No saved conversations yet.</p> : (
+            <ul className="gs-assistant-history-list">
+              {history.map((item) => (
+                <li key={item.id}>
+                  <button type="button" disabled={conversationBusy} onClick={() => openConversation(item.id)}>
+                    {item.title}
+                  </button>
+                  <button type="button" disabled={conversationBusy} aria-label={`Delete ${item.title}`}
+                    onClick={() => {
+                      if (!window.confirm("Delete this saved conversation?")) return;
+                      void withHistory(async () => {
+                        await api.delete(`/chat/history/${item.id}`);
+                        setHistory((items) => items?.filter((entry) => entry.id !== item.id) ?? null);
+                        if (saved?.id === item.id) resetConversation();
+                      });
+                    }}>Delete</button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+      </>
     ),
     msgs: msgs.map((m) => {
       if (m.kind === "user") return { key: m.id, isUser: true, text: m.text };
@@ -233,10 +338,10 @@ export default function Assistant() {
       void ask(draft);
     },
     pickImage: () => fileRef.current?.click(),
-    busy: upload.isPending,
+    busy: conversationBusy,
     draft,
     setDraft: (e: React.ChangeEvent<HTMLInputElement>) => setDraft(e.target.value),
-    cantSend: streaming || !draft.trim(),
+    cantSend: conversationBusy || !draft.trim(),
     known,
     prompts: (prompts ?? []).slice(0, 4).map((text) => ({ key: text, text, ask: () => void ask(text) })),
   };

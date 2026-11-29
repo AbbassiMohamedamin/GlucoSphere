@@ -17,6 +17,7 @@ from app.models.clinical import (
     RiskBand,
 )
 from app.models.community import ForumPost, ForumTopic, NewsArticle, PostLike
+from app.models.conversation import AssistantConversation
 from app.models.gamification import GameScore, QuizAttempt, QuizQuestion, Streak
 from app.models.profile import (
     AnswerSource,
@@ -31,7 +32,7 @@ from app.models.profile import (
 from app.models.user import ClinicianPatient, RefreshToken, Role, User
 
 __all__ = [
-    "AnswerSource", "AnswerType", "Assessment", "AuditLog", "Base",
+    "AnswerSource", "AnswerType", "Assessment", "AssistantConversation", "AuditLog", "Base",
     "ClinicianPatient", "DRClass", "DRScan", "ForumPost", "ForumTopic",
     "GameScore", "GlucoseReading", "MedicalReport", "NewsArticle",
     "Notification", "NotificationKind", "PatientProfile", "PostLike",
