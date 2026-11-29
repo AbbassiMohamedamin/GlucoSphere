@@ -12,6 +12,13 @@
  */
 
 const BASE = import.meta.env.VITE_API_URL ?? "/api/v1";
+const ngrokDomain = /^https:\/\/[^/]+\.(?:ngrok-free\.dev|ngrok-free\.app)(?:\/|$)/i.test(BASE);
+
+function apiHeaders(initial?: HeadersInit): Headers {
+  const headers = new Headers(initial);
+  if (ngrokDomain) headers.set("ngrok-skip-browser-warning", "true");
+  return headers;
+}
 
 /** Absolute URL for a path the API returns, such as "/media/abc.jpg". */
 export function apiUrl(path: string | null | undefined): string | undefined {
@@ -57,7 +64,7 @@ async function refreshTokens(): Promise<boolean> {
 
   const response = await fetch(`${BASE}/auth/refresh`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: apiHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify({ refresh_token: token }),
   });
   if (!response.ok) {
@@ -111,7 +118,7 @@ export async function request<T = unknown>(
   const { body, anonymous, raw, headers, ...rest } = options;
 
   const send = async (): Promise<Response> => {
-    const finalHeaders = new Headers(headers);
+    const finalHeaders = apiHeaders(headers);
     if (!anonymous && tokens.access) {
       finalHeaders.set("Authorization", `Bearer ${tokens.access}`);
     }
