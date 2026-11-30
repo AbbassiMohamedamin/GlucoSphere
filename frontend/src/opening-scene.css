@@ -1,116 +1,42 @@
-.gs-opening-scene {
-  width: min(880px, 100%);
-  animation: gs-rescue-scene 6.4s linear both;
-}
-
-.gs-scene-art {
-  display: block;
-  width: 100%;
-  max-height: 68svh;
-  border: 1px solid #e9ccad88;
-  border-radius: clamp(12px, 2vw, 22px);
-  box-shadow: 0 32px 80px #070d22aa;
-  background: #281c3e;
-}
-
+#gs-opening { padding: 0; overflow: hidden; background: #20283a; }
+.gs-opening-scene, .gs-scene-shots, .gs-shot { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gs-opening-scene { animation: gs-story 6.4s linear both; }
+.gs-shot { object-fit: cover; }
+.gs-capture { animation: gs-capture 6.4s ease-in-out both; }
+.gs-rescue { animation: gs-rescue 6.4s ease-in-out both; }
+.gs-escape { animation: gs-escape 6.4s ease-out both; }
 .gs-scene-title {
+  position: absolute;
+  inset: auto 0 0;
   display: grid;
   justify-items: center;
-  gap: 6px;
-  margin-top: clamp(16px, 4vh, 32px);
-  animation: gs-rescue-title 6.4s ease-out both;
+  gap: 4px;
+  padding: 12vh 16px max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #101525df);
+  text-shadow: 0 2px 8px #101525;
+  animation: gs-story-title 6.4s ease-out both;
 }
-
-.gs-scene-prison { animation: gs-rescue-prison 6.4s ease-out both; }
-.gs-scene-bars { animation: gs-rescue-bars 6.4s ease-in-out both; }
-.gs-scene-glu { animation: gs-rescue-capture 6.4s ease-in-out both; }
-.gs-scene-sugar { animation: gs-rescue-sugar 6.4s ease-in-out both; }
-.gs-scene-broccoli { animation: gs-rescue-broccoli 6.4s ease-out both; }
-.gs-scene-water { animation: gs-rescue-water 6.4s ease-out both; }
-.gs-scene-cuffs { animation: gs-rescue-cuffs 6.4s ease-out both; }
-.gs-scene-impact {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: gs-rescue-impact 6.4s ease-out both;
+.gs-opening-scene:not(.gs-playing), .gs-opening-scene:not(.gs-playing) * { animation-play-state: paused; }
+@keyframes gs-story { from { opacity: .96; } to { opacity: 1; } }
+@keyframes gs-capture {
+  0% { object-position: 16% center; transform: scale(1.05); }
+  34%, 100% { object-position: 76% center; transform: scale(1); }
 }
-.gs-scene-escape { animation: gs-rescue-escape 6.4s ease-out both; }
-.gs-scene-escape { transform-origin: 618px 255px; }
-.gs-scene-bat {
-  transform-origin: 225px 219px;
-  animation: gs-rescue-swing 6.4s ease-in-out both;
+@keyframes gs-rescue {
+  0%, 31% { opacity: 0; object-position: 12% center; transform: scale(1.08); }
+  36% { opacity: 1; }
+  60%, 100% { opacity: 1; object-position: 81% center; transform: scale(1); }
 }
-
-@keyframes gs-rescue-scene {
-  0% { opacity: .65; transform: scale(.97); }
-  8%, 100% { opacity: 1; transform: none; }
+@keyframes gs-escape {
+  0%, 62% { opacity: 0; object-position: 54% center; transform: scale(1.02); }
+  68% { opacity: 1; }
+  100% { opacity: 1; object-position: 46% center; transform: scale(1.1); }
 }
-@keyframes gs-rescue-prison {
-  0% { opacity: 0; transform: translateY(-40px); }
-  8%, 100% { opacity: 1; transform: none; }
-}
-@keyframes gs-rescue-bars {
-  0%, 9% { opacity: 0; transform: translateY(-145px); }
-  15%, 62% { opacity: 1; transform: none; }
-  67% { opacity: 1; transform: translate(-22px, -36px) rotate(-7deg); }
-  76%, 100% { opacity: 0; transform: translate(-60px, -110px) rotate(-14deg); }
-}
-@keyframes gs-rescue-capture {
-  0% { transform: translate(-215px, -28px); }
-  8% { transform: translate(-80px, -49px); }
-  14%, 62% { opacity: 1; transform: none; }
-  67%, 100% { opacity: 0; }
-}
-@keyframes gs-rescue-sugar {
-  0% { opacity: 0; transform: translate(115px, 0); }
-  10%, 46% { opacity: 1; transform: none; }
-  56% { transform: translate(-84px, -12px); }
-  62% { transform: translate(-103px, 0); }
-  71% { transform: translate(-14px, -32px) rotate(3deg); }
-  83%, 100% { transform: translate(19px, 0); }
-}
-@keyframes gs-rescue-broccoli {
-  0%, 23% { opacity: 0; transform: translate(-240px, 32px); }
-  31% { opacity: 1; transform: translate(-61px, -34px); }
-  38%, 46% { transform: none; }
-  56% { transform: translate(125px, -32px); }
-  63% { transform: translate(183px, 0); }
-  75%, 100% { transform: translate(114px, 0); }
-}
-@keyframes gs-rescue-water {
-  0%, 29% { opacity: 0; transform: translate(-300px, 38px); }
-  38% { opacity: 1; transform: translate(-65px, -28px); }
-  46% { transform: none; }
-  61% { transform: translate(118px, -10px); }
-  74%, 100% { transform: translate(168px, -5px); }
-}
-@keyframes gs-rescue-swing {
-  0%, 49% { transform: none; }
-  54% { transform: rotate(-55deg); }
-  62% { transform: rotate(83deg); }
-  69%, 100% { transform: rotate(12deg); }
-}
-@keyframes gs-rescue-cuffs {
-  0%, 61% { transform: none; }
-  70% { transform: translate(40px, -10px); }
-  85%, 100% { transform: translate(75px, 25px); }
-}
-@keyframes gs-rescue-impact {
-  0%, 57% { opacity: 0; transform: scale(.35) rotate(-14deg); }
-  62% { opacity: 1; transform: scale(1.14) rotate(5deg); }
-  67% { opacity: 1; transform: scale(.93) rotate(-3deg); }
-  74%, 100% { opacity: 0; transform: scale(1.25); }
-}
-@keyframes gs-rescue-escape {
-  0%, 67% { opacity: 0; transform: translate(-110px, 0) scale(.85); }
-  73% { opacity: 1; transform: translate(-165px, -46px) scale(.98) rotate(-8deg); }
-  84% { transform: translate(-218px, 47px) scale(1.13,.98); }
-  94%, 100% { transform: translate(-232px, 48px) scale(1.14); }
-}
-@keyframes gs-rescue-title {
-  0%, 77% { opacity: 0; transform: translateY(14px); }
+@keyframes gs-story-title {
+  0%, 77% { opacity: 0; transform: translateY(10px); }
   91%, 100% { opacity: 1; transform: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .gs-scene-bars, .gs-scene-glu, .gs-scene-impact { display: none; }
+  .gs-opening-scene, .gs-opening-scene * { animation: none !important; }
+  .gs-capture, .gs-rescue { visibility: hidden; }
 }

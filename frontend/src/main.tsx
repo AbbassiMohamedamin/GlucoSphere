@@ -30,15 +30,24 @@ function OpeningSequence() {
   React.useEffect(() => {
     const splash = document.getElementById("gs-opening");
     const sequence = splash?.querySelector(".gs-opening-scene");
-    const animation = sequence?.getAnimations?.()[0];
     let active = true;
     function reveal() {
       if (!active) return;
       document.getElementById("root")?.removeAttribute("inert");
       splash?.remove();
     }
-    if (animation) void animation.finished.then(reveal, reveal);
-    else reveal();
+    async function play() {
+      if (!sequence || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return reveal();
+      try {
+        await Promise.all(Array.from(sequence.querySelectorAll("img"), image => image.decode()));
+        if (!active) return;
+        sequence.classList.add("gs-playing");
+        await sequence.getAnimations?.()[0]?.finished;
+      } finally {
+        reveal();
+      }
+    }
+    void play().catch(reveal);
     return () => { active = false; };
   }, []);
   return null;
