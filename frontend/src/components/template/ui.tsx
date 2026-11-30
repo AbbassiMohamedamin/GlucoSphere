@@ -349,14 +349,14 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
   );
 }
 
-export function LoadingScreen({ label }: { label: string }) {
+export function LoadingScreen() {
   return (
     <div className="gs-splash" role="status">
       <div className="gs-splash-content">
         <span className="gs-splash-mark"><BrandMark /></span>
         <strong className="gs-splash-name">GlucoSphere</strong>
         <span className="gs-splash-track" aria-hidden="true" />
-        <span className="gs-splash-label">{label}…</span>
+        <span className="gs-splash-label">Opening GlucoSphere…</span>
       </div>
     </div>
   );

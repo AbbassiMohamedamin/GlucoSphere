@@ -5,7 +5,7 @@ import { useAddGlucose, useDashboard } from "@/api/hooks";
 import type { Dashboard as DashboardData, TimelinePoint } from "@/api/types";
 import { PageStyle } from "@/components/template/PageStyle";
 import { TopBar } from "@/components/template/TopBar";
-import { Spinner } from "@/components/template/ui";
+import { LoadingScreen } from "@/components/template/ui";
 import { BAND_TEXT, featureName } from "@/lib/plain";
 import { useCountUp } from "@/lib/motion";
 import { DashboardCss } from "@/template/css";
@@ -18,7 +18,7 @@ export default function Dashboard() {
   const { data, error } = useDashboard();
 
   if (error) return <Shell><p style={{ padding: 32 }}>Could not load your dashboard.</p></Shell>;
-  if (!data) return <Shell><main><Spinner label="Loading your dashboard" /></main></Shell>;
+  if (!data) return <LoadingScreen />;
   return <Loaded data={data} />;
 }
 

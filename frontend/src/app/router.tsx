@@ -35,7 +35,7 @@ function Protected({
   const location = useLocation();
 
   if (loading) {
-    return <LoadingScreen label="Checking your session" />;
+    return <LoadingScreen />;
   }
   if (!user) {
     // Remember where they were headed so sign-in can return them there.
@@ -50,7 +50,7 @@ function Protected({
 function PublicOnly({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) {
-    return <LoadingScreen label="Checking your session" />;
+    return <LoadingScreen />;
   }
   return user ? <Navigate to="/dashboard" replace /> : <>{children}</>;
 }
