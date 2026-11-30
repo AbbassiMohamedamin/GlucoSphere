@@ -74,23 +74,39 @@
       <div class="gs-opening-scene">
         <svg class="gs-scene-art" viewBox="0 0 720 380" fill="none" aria-hidden="true">
           <defs>
-            <pattern id="comic-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#f8aabf" opacity=".3"/></pattern>
+            <linearGradient id="refinery-sky" x2=".22" y2="1"><stop stop-color="#19263d"/><stop offset=".56" stop-color="#505171"/><stop offset="1" stop-color="#df9383"/></linearGradient>
+            <linearGradient id="refinery-floor" x2="0" y2="1"><stop stop-color="#817783"/><stop offset="1" stop-color="#302e48"/></linearGradient>
+            <radialGradient id="lamp-halo"><stop stop-color="#fff0ae" stop-opacity=".8"/><stop offset="1" stop-color="#ffc991" stop-opacity="0"/></radialGradient>
+            <linearGradient id="glu-ink" x2=".9" y2=".8"><stop stop-color="#ff9c99"/><stop offset=".52" stop-color="#f34e68"/><stop offset="1" stop-color="#a12749"/></linearGradient>
+            <linearGradient id="leaf-ink" x2=".6" y2="1"><stop stop-color="#b1ef9c"/><stop offset=".55" stop-color="#51bf89"/><stop offset="1" stop-color="#29866c"/></linearGradient>
+            <linearGradient id="water-ink" x2=".8" y2="1"><stop stop-color="#d5f8ff"/><stop offset=".48" stop-color="#75d6f3"/><stop offset="1" stop-color="#4797d1"/></linearGradient>
             <pattern id="candy-bars" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="20" height="20" fill="#fff4db"/><rect width="8" height="20" fill="#f44e69"/></pattern>
             <g id="rescue-glu" stroke="#231930" stroke-width="5" stroke-linejoin="round">
               <path d="M-18 31l-6 13h-13m55-13 6 13h13" stroke-linecap="round"/>
-              <path d="M0-54c-12 19-38 44-38 65a38 38 0 0 0 76 0C38-10 12-35 0-54Z" fill="#ff5870"/>
+              <path d="M0-54c-12 19-38 44-38 65a38 38 0 0 0 76 0C38-10 12-35 0-54Z" fill="url(#glu-ink)"/>
+              <path d="m-33 23 6 1m49 0 6-1" stroke="#ffacaa" stroke-width="4" stroke-linecap="round"/>
               <path d="M-16-6q-9 12-10 22" stroke="#ffb3bb" stroke-linecap="round"/>
               <ellipse cx="-12" cy="10" rx="3" ry="6" fill="#231930" stroke="none"/><ellipse cx="12" cy="10" rx="3" ry="6" fill="#231930" stroke="none"/>
               <path d="M-9 23q9 8 18 0" stroke-linecap="round"/>
             </g>
           </defs>
-          <path d="M0 0h720v380H0z" fill="#281c3e"/>
-          <path d="M0 0h720v380H0z" fill="url(#comic-dots)"/>
-          <path d="M0 64 125 150 198 51 286 144 391 38 459 126 581 34 720 105v217H0Z" fill="#443052"/>
-          <path d="M0 287 720 253v127H0Z" fill="#d98ca5"/>
-          <path d="m0 324 720-32M49 380l240-105m73 105 107-113m150 113 47-120" stroke="#381e43" stroke-width="4" opacity=".48"/>
-          <path d="M0 287 720 253" stroke="#21172c" stroke-width="6"/>
+          <path d="M0 0h720v380H0z" fill="url(#refinery-sky)"/>
+          <circle cx="486" cy="79" r="45" fill="#ffdfa8"/>
+          <path d="M0 139q98-45 210 4t203-6q113-64 307-7v159H0z" fill="#726a81"/>
+          <g fill="#41465e">
+            <path d="M0 179h53v-39l32-24 33 24v39h22v-69l32-22 32 22v73h33v-35h44v47h54v-27h46v38h339v80H0z"/>
+            <path d="m63 136 4-74h13l4 63m147 34 4-70h10l5 69m386 33 6-92h17l7 93"/>
+          </g>
+          <g fill="#edbf94" opacity=".78"><path d="M62 149h8v13h-8zm17 0h8v13h-8zm17 0h8v13h-8zm55-26h8v13h-8zm18 0h8v13h-8zm18 0h8v13h-8z"/></g>
+          <path d="M-10 208h273q14 0 14 14v9q0 12 14 12h440" stroke="#32374b" stroke-width="13"/>
+          <path d="M-10 205h273q18 0 18 17v9q0 9 10 9h440" stroke="#9b8b94" stroke-width="3"/>
+          <path d="M0 285 720 253v127H0z" fill="url(#refinery-floor)"/>
+          <path d="m0 321 720-31M49 380l240-105m73 105 107-113m150 113 47-120" stroke="#302e46" stroke-width="2" opacity=".58"/>
+          <g opacity=".35" fill="#25283c"><ellipse cx="510" cy="285" rx="95" ry="9"/><ellipse cx="343" cy="297" rx="72" ry="6"/></g>
           <g class="gs-scene-prison">
+            <path d="M435 139q3-35 78-46 62 6 78 40l-9 12H439z" fill="#403448" stroke="#241c33" stroke-width="5"/>
+            <circle cx="512" cy="122" r="47" fill="url(#lamp-halo)"/>
+            <path d="M503 119q9-20 18 0v6h-18z" fill="#ffe1a3"/>
             <path d="M444 144h136v138H444z" fill="#341d46" stroke="#24162f" stroke-width="8"/>
             <path d="M454 154h116v118H454z" fill="#936583"/>
           </g>
@@ -101,25 +117,33 @@
             <path d="M467 150v131m30-131v131m30-131v131m30-131v131" stroke="url(#candy-bars)" stroke-width="12"/>
             <path d="M503 221v-8a10 10 0 0 1 20 0v8" stroke-width="5"/>
             <rect x="500" y="220" width="26" height="24" rx="5" fill="#ffc86b" stroke-width="5"/>
+            <path d="M513 228v8" stroke-width="4" stroke-linecap="round"/>
           </g>
           <g class="gs-scene-sugar" stroke="#24162f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M612 246l-10 32h-18m58-37 8 32h18m-71-75-27 18" />
             <path d="m581 170 49-32 48 19-45 34z" fill="#fff7e5"/>
             <path d="m581 170 52 21v63l-52-22z" fill="#e4c2cf"/>
             <path d="m633 191 45-34v62l-45 35z" fill="#be92b2"/>
+            <path d="m604 150-4-23 18 6 10-18 11 17 19-9-5 24-25 13z" fill="#ffd88a" stroke-width="4"/>
+            <path d="m644 199 4-3m13-12 6-5m-16 31 4-4" stroke="#ead5e1" stroke-width="3"/>
             <path d="m590 191 10 9m9-5 12 1m-25 19q9-3 17 6" />
           </g>
           <g class="gs-scene-broccoli" stroke="#24162f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M172 244l-11 48h-17m54-48 12 45h18"/>
             <path d="M168 189h37l7 64h-52z" fill="#a9d85d"/>
-            <path d="M145 200c-31-9-22-43 5-47-4-32 37-42 53-19 29-17 57 11 45 34 18 19-3 47-25 43z" fill="#55be6f"/>
+            <path d="M145 200c-31-9-22-43 5-47-4-32 37-42 53-19 29-17 57 11 45 34 18 19-3 47-25 43z" fill="url(#leaf-ink)"/>
+            <path d="M141 174q2-10 13-12m8-13q7-10 18-6m31 5q12-5 18 6" stroke="#c1f0a1" stroke-width="4"/>
+            <path d="m162 210 45-2-4 10-31 5-16-9zm8 9-22 13 17-1-4 9 20-18z" fill="#ffca73" stroke-width="3"/>
             <path d="m166 183 11 5m14-4 11-6m-30 21q10 8 18-1" />
             <path d="M200 225l29-10" />
             <path class="gs-scene-bat" d="m225 219 29-62 24-44q8-13 18-6t3 19l-64 99z" fill="#ffc477"/>
           </g>
           <g class="gs-scene-water" stroke="#24162f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
             <path d="m281 258-6 32h-15m63-32 8 31h17m-22-64 30-14" />
-            <path d="M301 159c-13 22-41 53-41 77a41 41 0 0 0 82 0c0-24-28-55-41-77z" fill="#7bdaef"/>
+            <path d="M301 159c-13 22-41 53-41 77a41 41 0 0 0 82 0c0-24-28-55-41-77z" fill="url(#water-ink)"/>
+            <path d="M287 186q-8 11-11 20" stroke="#eaffff" stroke-width="4"/>
+            <path d="M267 245q33 17 68 0l-4 12q-26 11-58 0z" fill="#284967" stroke-width="2"/>
+            <path d="m307 249 7 2-1 6-7-1z" fill="#ffcd81" stroke-width="2"/>
             <path d="M281 218l8 3m17 0 8-6m-23 18q8 8 17-1" />
             <g class="gs-scene-cuffs" stroke="#423454" fill="#f3f4fc">
               <circle cx="363" cy="204" r="11"/><circle cx="387" cy="205" r="11"/>
