@@ -24,3 +24,18 @@
 @keyframes glu-fetch { 0% { transform:translate(0,0); } 40% { transform:translate(26px,-29px); } 95%,100% { transform:translate(2px,-6px); opacity:0; } }
 @media (max-width:600px) { .pocket-pet { width:56px; left:8px; } }
 @media (prefers-reduced-motion:reduce) { .pocket-pet * { animation:none !important; } .pet-ball { display:none; } }
+.glu-art { display:block; width:100%; overflow:visible; }
+.glu-thinking .pet-body { animation:glu-ponder 1.6s ease-in-out infinite alternate; }
+.glu-thinking .pet-hand { animation:none; transform:rotate(-36deg); }
+.glu-dots,.glu-signal { animation:glu-pulse 1.1s ease-in-out infinite alternate; }
+.glu-happy .glu-actor { transform-origin:50% 90%; animation:glu-cheer .54s ease-in-out 3; }
+.glu-phone .pet-hand { animation:none; }
+.glu-tired .glu-chair { animation:glu-pull-chair .8s ease-out both; }
+.glu-tired .glu-actor { transform:translateY(-26px); animation:glu-climb 1.2s ease-in-out both; }
+.glu-tired .pet-hand { animation:none; transform:rotate(22deg); }
+@keyframes glu-climb { 0%,38% { transform:translateY(0); } 72% { transform:translateY(-32px) rotate(-4deg); } 100% { transform:translateY(-26px); } }
+@keyframes glu-pull-chair { from { opacity:0; transform:translateX(-38px); } to { opacity:1; transform:translateX(0); } }
+@keyframes glu-ponder { to { transform:rotate(5deg); } }
+@keyframes glu-pulse { to { opacity:.35; } }
+@keyframes glu-cheer { 50% { transform:translateY(-10px) rotate(-5deg); } }
+@media (prefers-reduced-motion:reduce) { .glu-art * { animation:none !important; } }

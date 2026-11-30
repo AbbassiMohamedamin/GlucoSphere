@@ -2,7 +2,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 
 import { useAuth } from "@/app/auth";
-import PocketPet from "@/components/PocketPet";
+
 import { Guide } from "@/components/template/Guide";
 import { useScrollReveal } from "@/lib/motion";
 import { LoadingScreen } from "@/components/template/ui";
@@ -61,8 +61,8 @@ export function AppRoutes() {
   const { user } = useAuth();
   return (
     <>
-    <PocketPet />
-    {user && <Guide />}
+
+    <Guide key={user?.id ?? "guest"} signedIn={Boolean(user)} />
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/signin" element={<PublicOnly><SignIn /></PublicOnly>} />

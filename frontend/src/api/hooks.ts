@@ -506,9 +506,10 @@ export function useAdminUsers() {
 
 // --- added for the template build -------------------------------------------
 
-export function useChatStatus() {
+export function useChatStatus(enabled = true) {
   return useQuery({
     queryKey: ["chat", "status"],
+    enabled,
     queryFn: () => api.get<{ llm: boolean }>("/chat/status"),
     staleTime: 5 * 60_000,
   });

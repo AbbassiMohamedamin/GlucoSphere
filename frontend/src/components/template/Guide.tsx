@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import PocketPet, { Glu, type Mood } from "@/components/PocketPet";
 import { streamChat, type ChatTurn } from "@/api/chat";
 import { useChatStatus } from "@/api/hooks";
 
@@ -30,7 +31,7 @@ const GUIDES: Record<string, PageGuide> = {
     name: "Dashboard",
     intro: "Your home page. It shows your risk score, your glucose today and what to do next.",
     steps: [
-      { title: "Welcome to GlucoSphere", text: "I am Glu. I will show you around in five quick steps. You can open me again with the button at the bottom right." },
+      { title: "Welcome to GlucoSphere", text: "I am Glu. I will show you around in five quick steps. You can open me again by tapping Glu and choosing Ask Glu." },
       { target: "[data-tour='risk']", title: "Your risk score", text: "A screening score from your answers. It is not a diagnosis. Each answer you give updates it." },
       { target: "[data-tour='next']", title: "What to do next", text: "Start here. These links take you to the most useful next step." },
       { target: NAV("/profile-bot"), title: "Profile bot", text: "Answer short questions here. The more you answer, the more accurate your score." },
@@ -238,17 +239,40 @@ const ghost: CSSProperties = {
   ...primary, background: "#FFFFFF", color: "#0B1F33", border: "1px solid #B6C2D1",
 };
 
-export function Guide() {
+const generalGuide: PageGuide = {
+  name: "GlucoSphere",
+  intro: "Ask me about signing in, finding a feature, or getting started.",
+  steps: [],
+};
+
+function helpText(question: string, guide: PageGuide) {
+  if (/eye|retina|photo|image/i.test(question)) return "Open Assistant after signing in. Choose Image, then select your retinal photo.";
+  if (/clinical|unlock|lab|hba1c/i.test(question)) return "Open My report and add your latest lab results. An HbA1c value unlocks the clinical score.";
+  if (/first|start|sign|account|login|log in|register/i.test(question)) return "Choose Create an account, or Sign in with your existing account. On the dashboard, open Profile bot to start answering questions.";
+  const topic = Object.values(GUIDES).find(item => question.toLowerCase().includes(item.name.toLowerCase()));
+  if (topic) return topic.intro;
+  if (/this page|here/i.test(question)) return guide.intro;
+  return "I can help with signing in, the dashboard, eye photos, and lab reports. Which feature are you looking for?";
+}
+
+export function Guide({ signedIn }: { signedIn: boolean }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { data: status } = useChatStatus();
+  const { data: status } = useChatStatus(signedIn);
   const base = "/" + (pathname.split("/")[1] ?? "");
-  const guide = GUIDES[base];
+  const guide = (signedIn && GUIDES[base]) || generalGuide;
   const [open, setOpen] = useState(false);
   const [touring, setTouring] = useState(false);
   const [chat, setChat] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [happy, setHappy] = useState(false);
+  const mood: Mood = busy ? "thinking" : happy ? "happy" : "waiting";
+  useEffect(() => {
+    if (!happy) return;
+    const timer = setTimeout(() => setHappy(false), 2300);
+    return () => clearTimeout(timer);
+  }, [happy]);
   const endRef = useRef<HTMLDivElement>(null);
 
   // First visit to a page with steps: offer the walkthrough automatically.
@@ -268,7 +292,7 @@ export function Guide() {
     [],
   );
 
-  if (!guide) return null;
+
 
   async function ask(question: string) {
     const text = question.trim();
@@ -276,8 +300,14 @@ export function Guide() {
     const history: ChatTurn[] = [...chat, { role: "user", content: text }];
     setChat([...history, { role: "assistant", content: "" }]);
     setDraft("");
+    setHappy(false);
     setBusy(true);
     try {
+      if (!signedIn) {
+        setChat([...history, { role: "assistant", content: helpText(text, guide) }]);
+        setHappy(true);
+        return;
+      }
       await streamChat(history, {
         mode: "guide",
         page: guide.name,
@@ -293,10 +323,11 @@ export function Guide() {
         onReplace: (whole) =>
           setChat((current) => [...current.slice(0, -1), { role: "assistant", content: whole }]),
       });
+      setHappy(true);
     } catch {
       setChat((current) => [
         ...current.slice(0, -1),
-        { role: "assistant", content: "I could not answer just now. Please try again." },
+        { role: "assistant", content: "The live guide is unavailable. " + helpText(text, guide) },
       ]);
     } finally {
       setBusy(false);
@@ -319,8 +350,9 @@ export function Guide() {
         <section
           role="dialog"
           aria-label="Glu, the platform guide"
+          onKeyDown={e => { if (e.key === "Escape") { setOpen(false); document.querySelector<HTMLButtonElement>(".pet-button")?.focus(); } }}
           style={{
-            position: "fixed", right: 20, bottom: 96, zIndex: 900, width: "min(380px, calc(100vw - 40px))",
+            position: "fixed", left: 12, bottom: 96, zIndex: 900, width: "min(380px, calc(100vw - 40px))",
             maxHeight: "min(560px, calc(100vh - 140px))", display: "flex", flexDirection: "column",
             borderRadius: 18, background: "#FFFFFF", border: "1px solid #DCE3EC",
             boxShadow: "0 24px 64px rgba(11,31,51,0.28)", overflow: "hidden",
@@ -328,7 +360,7 @@ export function Guide() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 18px", background: "#0B1F33", color: "#FFFFFF" }}>
-            <GuideAvatar size={44} />
+            <span style={{ width: 44, flexShrink: 0 }}><Glu mood={mood} /></span>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <strong style={{ fontSize: 16 }}>Hi, I am Glu</strong>
               <span style={{ fontSize: 13, color: "#B8C7D9" }}>Your guide to GlucoSphere</span>
@@ -409,6 +441,7 @@ export function Guide() {
           >
             <label htmlFor="guide-q" className="sr-only">Ask Glu how to use the site</label>
             <input
+              autoFocus
               id="guide-q"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
@@ -421,28 +454,13 @@ export function Guide() {
           </form>
           {status && !status.llm && (
             <p style={{ margin: 0, padding: "0 14px 10px", fontSize: 12, color: "#8493A6" }}>
-              Answers come from the built-in help text. Add a Groq API key to chat freely.
+              Answers come from the built-in help text.
             </p>
           )}
         </section>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-label={open ? "Close the guide" : "Open Glu, the platform guide"}
-        className="gs-guide-button"
-        style={{
-          position: "fixed", right: 20, bottom: 20, zIndex: 900, display: "flex", alignItems: "center",
-          gap: 10, padding: "6px 18px 6px 6px", borderRadius: 999, border: "1px solid #DCE3EC",
-          background: "#FFFFFF", color: "#0B1F33", boxShadow: "0 12px 32px rgba(11,31,51,0.22)",
-          font: "inherit", fontSize: 15, fontWeight: 700, cursor: "pointer",
-        }}
-      >
-        <span className="gs-bob" style={{ display: "inline-flex" }}><GuideAvatar size={52} /></span>
-        <span className="gs-guide-label">{open ? "Close" : "Need help?"}</span>
-      </button>
+      <PocketPet mood={mood} guideOpen={open} onAsk={() => setOpen(true)} />
     </>
   );
 }
