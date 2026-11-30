@@ -1,42 +1,4 @@
-#gs-opening { padding: 0; overflow: hidden; background: #20283a; }
-.gs-opening-scene, .gs-scene-shots, .gs-shot { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gs-opening-scene { animation: gs-story 6.4s linear both; }
-.gs-shot { object-fit: cover; }
-.gs-capture { animation: gs-capture 6.4s ease-in-out both; }
-.gs-rescue { animation: gs-rescue 6.4s ease-in-out both; }
-.gs-escape { animation: gs-escape 6.4s ease-out both; }
-.gs-scene-title {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 12vh 16px max(24px, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, #101525df);
-  text-shadow: 0 2px 8px #101525;
-  animation: gs-story-title 6.4s ease-out both;
-}
-.gs-opening-scene:not(.gs-playing), .gs-opening-scene:not(.gs-playing) * { animation-play-state: paused; }
-@keyframes gs-story { from { opacity: .96; } to { opacity: 1; } }
-@keyframes gs-capture {
-  0% { object-position: 16% center; transform: scale(1.05); }
-  34%, 100% { object-position: 76% center; transform: scale(1); }
-}
-@keyframes gs-rescue {
-  0%, 31% { opacity: 0; object-position: 12% center; transform: scale(1.08); }
-  36% { opacity: 1; }
-  60%, 100% { opacity: 1; object-position: 81% center; transform: scale(1); }
-}
-@keyframes gs-escape {
-  0%, 62% { opacity: 0; object-position: 54% center; transform: scale(1.02); }
-  68% { opacity: 1; }
-  100% { opacity: 1; object-position: 46% center; transform: scale(1.1); }
-}
-@keyframes gs-story-title {
-  0%, 77% { opacity: 0; transform: translateY(10px); }
-  91%, 100% { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gs-opening-scene, .gs-opening-scene * { animation: none !important; }
-  .gs-capture, .gs-rescue { visibility: hidden; }
-}
+#gs-opening { padding: 0; overflow: hidden; background: #202436; }
+.gs-film { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gs-scene-title { position: absolute; bottom: max(6%, env(safe-area-inset-bottom)); inset-inline: 0; display: grid; gap: 3px; opacity: var(--credit, 0); color: #fff4d6; text-shadow: 0 2px 7px #242236; }
+.gs-scene-title strong { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(40px, 7vh, 80px); }

@@ -8,6 +8,7 @@ import { AppRoutes } from "@/app/router";
 import { ApiError } from "@/api/client";
 import "./index.css";
 import "./opening-scene.css";
+import { playRescue } from "./rescue-film";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,26 +30,19 @@ const Router = import.meta.env.MODE === "github-pages" ? HashRouter : BrowserRou
 function OpeningSequence() {
   React.useEffect(() => {
     const splash = document.getElementById("gs-opening");
-    const sequence = splash?.querySelector(".gs-opening-scene");
-    let active = true;
+    const canvas = splash?.querySelector("canvas");
     function reveal() {
-      if (!active) return;
       document.getElementById("root")?.removeAttribute("inert");
       splash?.remove();
     }
-    async function play() {
-      if (!sequence || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return reveal();
-      try {
-        await Promise.all(Array.from(sequence.querySelectorAll("img"), image => image.decode()));
-        if (!active) return;
-        sequence.classList.add("gs-playing");
-        await sequence.getAnimations?.()[0]?.finished;
-      } finally {
-        reveal();
-      }
-    }
-    void play().catch(reveal);
-    return () => { active = false; };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!canvas || motion.matches) return reveal();
+    const stop = playRescue(canvas, reveal);
+    motion.addEventListener("change", reveal);
+    return () => {
+      stop();
+      motion.removeEventListener("change", reveal);
+    };
   }, []);
   return null;
 }
