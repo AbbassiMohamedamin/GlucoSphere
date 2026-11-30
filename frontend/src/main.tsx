@@ -25,8 +25,27 @@ const queryClient = new QueryClient({
 
 const Router = import.meta.env.MODE === "github-pages" ? HashRouter : BrowserRouter;
 
+function OpeningSequence() {
+  React.useEffect(() => {
+    const splash = document.getElementById("gs-opening");
+    const sequence = splash?.querySelector(".gs-splash-content");
+    const animation = sequence?.getAnimations?.()[0];
+    let active = true;
+    function reveal() {
+      if (!active) return;
+      document.getElementById("root")?.removeAttribute("inert");
+      splash?.remove();
+    }
+    if (animation) void animation.finished.then(reveal, reveal);
+    else reveal();
+    return () => { active = false; };
+  }, []);
+  return null;
+}
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
+    <OpeningSequence />
     <QueryClientProvider client={queryClient}>
       <Router>
         <AuthProvider>
