@@ -3,7 +3,7 @@
 export function playRescue(canvas: HTMLCanvasElement, finish: () => void) {
   const c = canvas.getContext("2d");
   if (!c) { finish(); return () => {}; }
-  const ink = "#252339", cream = "#fff0c9", gold = "#ffba52";
+  const ink = "#30282a", cream = "#fff0c9", gold = "#ffba52";
   const clamp = (v: number) => Math.max(0, Math.min(1, v));
   const ease = (t: number, a: number, b: number) => {
     const n = clamp((t-a)/(b-a));
@@ -55,12 +55,28 @@ export function playRescue(canvas: HTMLCanvasElement, finish: () => void) {
         }
       }
       const face=role==="broccoli"?-30:role==="sugar"?-37:-33;
-      const blink=Math.cos(t*4.6+(role==="glu"?1:3))>.993;
-      for(const side of [-1,1]){
-        oval(4+side*7,face,2.4,blink?1:4,ink);
-        if(role==="sugar")line(4+side*5,face-5,4+side*10,face-8,ink,2.5);
+      const reaction = role === "sugar" && t >= 4.3;
+      const blink = Math.cos(t*4.6+(role==="glu"?1:3)) > .993;
+      const gaze = role === "sugar" ? (t < 4.75 ? -2.4 : 2.4) : 2;
+      for (const side of [-1,1]) {
+        const eyeX = 3 + side*5.8;
+        if (blink) {
+          line(eyeX-4,face,eyeX+4,face,ink,1.8);
+        } else {
+          group(eyeX,face,side*.09,()=>{
+            c!.beginPath();
+            c!.ellipse(0,0,5.9,reaction ? 7.4 : 6.2,0,0,Math.PI*2);
+            c!.fillStyle="#fffdf5"; c!.fill(); c!.lineWidth=1.35; c!.strokeStyle=ink; c!.stroke();
+            oval(gaze,1,1.5,1.9,ink);
+          });
+        }
+        if(role==="sugar") line(eyeX-4,face-(reaction?10:7),eyeX+3,face-(reaction?11:6)+side*2,ink,1.7);
       }
-      shape(happy?'M-1 '+(face+7)+' q6 7 13 -2 q-2 13 -13 2Z':'M2 '+(face+9)+' q4 -4 8 -1',happy?ink:"transparent",ink,2);
+      if (reaction) {
+        shape("M0 -25 Q6 -27 14 -25 L14 -23 Q6 -24 0 -23Z",cream,ink,1.4);
+      } else {
+        shape(happy?'M-1 '+(face+7)+' q6 7 13 -2 q-2 13 -13 2Z':'M2 '+(face+9)+' q4 -4 8 -1',happy?ink:"transparent",ink,1.8);
+      }
       line(-17,-29,-24,-18+stride*3,ink,4);oval(-24,-18+stride*3,4,4,cream,true);
       group(16,-28,arm,()=>{
         line(0,0,15,2,ink,4);
@@ -82,32 +98,48 @@ export function playRescue(canvas: HTMLCanvasElement, finish: () => void) {
       canvas.width=Math.round(w*density);canvas.height=Math.round(h*density);
     }
     c.setTransform(density,0,0,density,0,0);
-    const sky=c.createLinearGradient(0,0,0,h);
-    sky.addColorStop(0,"#222338");sky.addColorStop(.62,"#895967");sky.addColorStop(1,"#2c3442");
-    c.fillStyle=sky;c.fillRect(0,0,w,h);
-    const scale=Math.min(w/335,h/240)*(1+.07*(1-ease(t,1.5,2.4))+.05*ease(t,6,7.5));
-    const floor=h*.61;
-    c.save();c.translate(w/2,floor);c.scale(scale,scale);
+    c.fillStyle="#9cd8ec";c.fillRect(0,0,w,h);
+    // Cut to Sugar's held reaction, then back to the same wide composition.
+    const closeUp = t >= 4.34 && t < 5.17;
+    const scale=Math.min(w/335,h/240)*(closeUp ? 2.7 : 1);
+    const focus=closeUp ? 69 : 0;
+    const floor=h*(closeUp ? .49 : .61)+(closeUp ? 32*scale : 0);
+    c.save();c.translate(w/2-focus*scale,floor);c.scale(scale,scale);
     const hit=Math.sin((t-4)*75)*3*ease(t,3.96,4)*(1-ease(t,4,4.28));
     c.translate(hit,0);c.lineJoin="round";c.lineCap="round";
-    const span=w/scale/2,top=-floor/scale,bottom=(h-floor)/scale;
-    oval(76,Math.max(top+23,-122),23,23,"#e5ad86");
-    for(let i=0;i<58;i++){
-      const x=((i*79)%463)-231,y=top+((i*37)%107);
-      oval(x,y,.6,.7,"#f6cc9f");
+    const span=w/scale/2, bottom=(h-floor)/scale, left=focus-span-5, right=focus+span+5;
+    for(let i=Math.floor(left/123);i<=Math.ceil(right/123);i++){
+      group(i*123+t*.7,-131-Math.abs(i%3)*18,0,()=>{
+        shape("M-24 0 Q-23 -6 -16 -6 Q-13 -18 -3 -12 Q3 -24 13 -13 Q20 -13 23 -6 Q33 -6 34 0Z","#f9faf0","#8fbcc9",1);
+      });
     }
-    for(let i=-8;i<=8;i++){
-      const x=i*31-7, roof=-50-Math.abs(Math.sin(i*6.9))*34;
-      shape('M'+x+' 0 v'+roof+' l12 -9 v8 l18 -8 V0Z',"#41394b","");
-      for(let k=0;k<3;k++)line(x+5+k*7,roof+15,x+5+k*7,roof+20,"#bd8476",2);
+    c.fillStyle="#91bf73";c.fillRect(left,-45,right-left,38);
+    const siding=["#f1d4a4","#d2dcc8","#eed0bb"], roofs=["#a06d57","#71858d","#ac6a5c"];
+    for(let i=Math.floor(left/95)-1;i<=Math.ceil(right/95);i++){
+      const color=((i%3)+3)%3;
+      group(i*95+14,-22-Math.abs(i%2)*4,0,()=>{
+        shape("M-36 0 V-41 H33 V0Z",siding[color],"#635e55",1.3);
+        for(let y=-35;y<0;y+=6)line(-35,y,32,y,"#acaa94",.65);
+        shape("M17 -54 V-67 H24 V-48Z","#bc8b79","#635e55",1.2);
+        shape("M-42 -40 L-18 -63 H15 L39 -40Z",roofs[color],"#595552",1.6);
+        shape("M-35 -41 L-17 -59 L0 -41Z",siding[color],"#635e55",1.3);
+        for(const x of [-23,12]){
+          shape('M'+x+' -30 h12 v13 h-12Z',"#badce1","#665f55",1.4);
+          line(x+6,-30,x+6,-17,cream,1);line(x,-24,x+12,-24,cream,1);
+        }
+        shape("M-5 0 V-24 H5 V0Z","#749590","#655e51",1);
+        oval(2,-12,.9,.9,gold);
+        shape("M-38 0 Q-42 -7 -36 -8 Q-34 -15 -28 -10 Q-21 -14 -17 -7 Q-10 -7 -12 0Z","#81ac65","#647958",1.1);
+      });
     }
-    c.fillStyle="#303749";c.fillRect(-span,-2,span*2,bottom+3);
-    line(-span,-2,span,-2,"#d49a85",2);
-    for(let i=-8;i<=8;i++)line(i*36,0,i*95,bottom,"#404052",1);
-    for(let i=1;i<8;i++)line(-span,i*i*4,span,i*i*4,"#484452",1);
+    c.fillStyle="#d7c8b6";c.fillRect(left,-13,right-left,12);
+    c.fillStyle="#91929a";c.fillRect(left,-1,right-left,Math.max(0,bottom+2));
+    line(left,-2,right,-2,"#6f6b70",1.7);
+    for(let i=Math.floor(left/39);i<=Math.ceil(right/39);i++)line(i*39,-12,i*39-4,-3,"#afa598",1);
+    for(let i=Math.floor(left/75);i<=Math.ceil(right/75);i++)line(i*75,36,i*75+29,36,"#e9dca2",2.8);
     const release=ease(t,4.15,5.45), leap=Math.sin(Math.PI*ease(t,5.3,6.65));
     const gluX=-13+20*ease(t,5.15,6.8);
-    oval(gluX,4,22,3,"#202232");
+    oval(gluX,4,22,3,"#73757c");
     actor("glu",gluX,-leap*41,leap*.23,leap,t,-leap*1.7,t>4.3);
     // Iron grille drops around Glu. The two broken halves pivot out from the floor.
     const gate=-158*(1-ease(t,.25,1));
