@@ -1,0 +1,83 @@
+.gs-opening-scene {
+  width: min(720px, 100%);
+  animation: gs-scene-enter 3.8s ease-out both;
+}
+
+.gs-scene-art {
+  display: block;
+  width: 100%;
+  max-height: 68svh;
+  border: 1px solid #ffffff30;
+  border-radius: clamp(16px, 4vw, 32px);
+  box-shadow: 0 24px 65px #05142680;
+}
+
+.gs-scene-title {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: clamp(16px, 4vh, 32px);
+  animation: gs-scene-title 1s 2.45s ease-out both;
+}
+
+.gs-scene-moon { animation: gs-scene-sky 2s ease-out both; }
+.gs-scene-stars { animation: gs-scene-sky 1.5s .35s ease-out both; }
+.gs-scene-glu { animation: gs-scene-arrive 1.55s cubic-bezier(.2,.7,.26,1) both; }
+.gs-scene-wave {
+  transform-origin: 414px 241px;
+  animation: gs-scene-wave .95s 1.7s ease-in-out both;
+}
+.gs-scene-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gs-scene-blink .34s 2.05s ease both;
+}
+.gs-scene-trail {
+  opacity: .7;
+  stroke-dasharray: 1;
+  animation: gs-scene-trail 1.8s .65s ease-out both;
+}
+.gs-scene-card { animation: gs-scene-pop .75s ease-out both; }
+.gs-scene-card-left { animation-delay: 1.03s; }
+.gs-scene-card-right { animation-delay: 1.34s; }
+.gs-scene-bubble { animation: gs-scene-pop .55s 1.83s ease-out both; }
+.gs-scene-shadow { animation: gs-scene-sky 1.55s ease both; }
+
+@keyframes gs-scene-enter {
+  0% { opacity: .35; transform: scale(.97); }
+  18%, 100% { opacity: 1; transform: none; }
+}
+@keyframes gs-scene-sky {
+  from { opacity: .15; transform: translateY(14px); }
+  to { transform: none; }
+}
+@keyframes gs-scene-arrive {
+  0% { opacity: 0; transform: translate(-330px, 30px) rotate(-14deg); }
+  20% { opacity: 1; transform: translate(-237px, -7px) rotate(5deg); }
+  42% { transform: translate(-147px, 14px) rotate(-3deg); }
+  64% { transform: translate(-59px, -22px) rotate(3deg); }
+  84% { transform: translate(5px, 6px); }
+  100% { transform: none; }
+}
+@keyframes gs-scene-wave {
+  0%, 100% { transform: rotate(0); }
+  24%, 65% { transform: rotate(-28deg); }
+  44%, 82% { transform: rotate(8deg); }
+}
+@keyframes gs-scene-blink {
+  0%, 100% { transform: scaleY(1); }
+  45%, 55% { transform: scaleY(.08); }
+}
+@keyframes gs-scene-trail {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes gs-scene-pop {
+  0% { opacity: 0; transform: translateY(26px); }
+  70% { opacity: 1; transform: translateY(-5px); }
+  100% { transform: none; }
+}
+@keyframes gs-scene-title {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}

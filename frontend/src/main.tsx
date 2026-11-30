@@ -7,6 +7,7 @@ import { AuthProvider } from "@/app/auth";
 import { AppRoutes } from "@/app/router";
 import { ApiError } from "@/api/client";
 import "./index.css";
+import "./opening-scene.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,7 +29,7 @@ const Router = import.meta.env.MODE === "github-pages" ? HashRouter : BrowserRou
 function OpeningSequence() {
   React.useEffect(() => {
     const splash = document.getElementById("gs-opening");
-    const sequence = splash?.querySelector(".gs-splash-content");
+    const sequence = splash?.querySelector(".gs-opening-scene");
     const animation = sequence?.getAnimations?.()[0];
     let active = true;
     function reveal() {
