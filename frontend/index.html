@@ -74,53 +74,68 @@
       <div class="gs-opening-scene">
         <svg class="gs-scene-art" viewBox="0 0 720 380" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="gs-scene-sky" x2="0" y2="1">
-              <stop stop-color="#112842" /><stop offset="1" stop-color="#375d83" />
-            </linearGradient>
-            <linearGradient id="gs-scene-body" x2=".82" y2=".92">
-              <stop stop-color="#ff7884" /><stop offset=".55" stop-color="#e3485c" /><stop offset="1" stop-color="#a51f38" />
-            </linearGradient>
-            <radialGradient id="gs-scene-moon">
-              <stop stop-color="#cbe4ff" stop-opacity=".88" /><stop offset="1" stop-color="#93bcec" stop-opacity=".12" />
-            </radialGradient>
-          </defs>
-          <rect width="720" height="380" fill="url(#gs-scene-sky)" />
-          <circle class="gs-scene-moon" cx="358" cy="156" r="118" fill="url(#gs-scene-moon)" />
-          <g class="gs-scene-stars" stroke="#d6eaff" stroke-width="2" stroke-linecap="round">
-            <path d="M94 70v13m-6-6h12m506 8v18m-9-9h18M514 42v10m-5-5h10m-319 47v10m-5-5h10" />
-            <path d="M59 123h.01m87-74h.01m419 79h.01m80-64h.01m-398-18h.01m199 29h.01" stroke-width="4" />
-          </g>
-          <path d="M0 263q115-118 229-17 129-154 280-16 117-81 211-5v155H0z" fill="#254866" />
-          <path d="M0 299q164-102 286-9 187-111 434-16v106H0z" fill="#173957" />
-          <path d="M0 328q182-75 356-22 185-57 364 9v65H0z" fill="#102a43" />
-          <path d="M0 355q171-21 344-14 194-21 376 2" stroke="#4b79a4" stroke-opacity=".46" stroke-width="2" />
-          <path class="gs-scene-trail" pathLength="1" d="M20 326h150l22-15 19 15h22l16-31 14 48 15-17h111m65-15h29l18-14 15 14h182" stroke="#a5dcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <ellipse class="gs-scene-shadow" cx="360" cy="326" rx="85" ry="13" fill="#081d31" opacity=".7" />
-          <g class="gs-scene-card gs-scene-card-left">
-            <rect x="125" y="152" width="88" height="61" rx="17" fill="#e7f4ff" />
-            <path d="M145 185h12l9-15 9 26 10-11h10" stroke="#205a91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-          <g class="gs-scene-card gs-scene-card-right">
-            <rect x="508" y="137" width="76" height="68" rx="21" fill="#d7eaff" />
-            <path d="M546 153l15 6v12c0 9-7 15-15 19-8-4-15-10-15-19v-12z" fill="#1657c4" />
-            <path d="m540 171 4 4 8-9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-          <g class="gs-scene-glu">
-            <path d="M330 287l-7 24m63-24 7 24" stroke="#92243a" stroke-width="13" stroke-linecap="round" />
-            <path d="M321 313h-17m92 0h17" stroke="#f5cee0" stroke-width="12" stroke-linecap="round" />
-            <path d="M307 239q-25 9-30 32" stroke="#f97586" stroke-width="10" stroke-linecap="round" />
-            <path class="gs-scene-wave" d="M414 241q27-5 39-32" stroke="#f97586" stroke-width="10" stroke-linecap="round" />
-            <path d="M360 123c-18 32-63 75-63 119a63 63 0 0 0 126 0c0-44-45-87-63-119z" fill="url(#gs-scene-body)" />
-            <path d="M344 159q-24 29-29 49" stroke="#ffabb1" stroke-width="6" stroke-linecap="round" opacity=".82" />
-            <g class="gs-scene-eyes" fill="#fff">
-              <ellipse cx="343" cy="240" rx="6" ry="8" /><ellipse cx="378" cy="240" rx="6" ry="8" />
+            <pattern id="comic-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#f8aabf" opacity=".3"/></pattern>
+            <pattern id="candy-bars" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="20" height="20" fill="#fff4db"/><rect width="8" height="20" fill="#f44e69"/></pattern>
+            <g id="rescue-glu" stroke="#231930" stroke-width="5" stroke-linejoin="round">
+              <path d="M-18 31l-6 13h-13m55-13 6 13h13" stroke-linecap="round"/>
+              <path d="M0-54c-12 19-38 44-38 65a38 38 0 0 0 76 0C38-10 12-35 0-54Z" fill="#ff5870"/>
+              <path d="M-16-6q-9 12-10 22" stroke="#ffb3bb" stroke-linecap="round"/>
+              <ellipse cx="-12" cy="10" rx="3" ry="6" fill="#231930" stroke="none"/><ellipse cx="12" cy="10" rx="3" ry="6" fill="#231930" stroke="none"/>
+              <path d="M-9 23q9 8 18 0" stroke-linecap="round"/>
             </g>
-            <path d="M351 259q9 9 19 0" stroke="#fff" stroke-width="4" stroke-linecap="round" />
-            <ellipse cx="329" cy="252" rx="8" ry="4" fill="#ff91a2" /><ellipse cx="393" cy="252" rx="8" ry="4" fill="#ff91a2" />
+          </defs>
+          <path d="M0 0h720v380H0z" fill="#281c3e"/>
+          <path d="M0 0h720v380H0z" fill="url(#comic-dots)"/>
+          <path d="M0 64 125 150 198 51 286 144 391 38 459 126 581 34 720 105v217H0Z" fill="#443052"/>
+          <path d="M0 287 720 253v127H0Z" fill="#d98ca5"/>
+          <path d="m0 324 720-32M49 380l240-105m73 105 107-113m150 113 47-120" stroke="#381e43" stroke-width="4" opacity=".48"/>
+          <path d="M0 287 720 253" stroke="#21172c" stroke-width="6"/>
+          <g class="gs-scene-prison">
+            <path d="M444 144h136v138H444z" fill="#341d46" stroke="#24162f" stroke-width="8"/>
+            <path d="M454 154h116v118H454z" fill="#936583"/>
           </g>
-          <g class="gs-scene-bubble">
-            <path d="M405 94h72a14 14 0 0 1 14 14v25a14 14 0 0 1-14 14h-39l-19 15v-15h-14a14 14 0 0 1-14-14v-25a14 14 0 0 1 14-14z" fill="#f5faff" />
-            <text x="440" y="128" text-anchor="middle" fill="#1657c4" font-family="system-ui,sans-serif" font-weight="800" font-size="20">Hi!</text>
+          <g class="gs-scene-glu"><use href="#rescue-glu" x="509" y="220"/></g>
+          <g class="gs-scene-bars" stroke="#29182e" stroke-linejoin="round">
+            <path d="M448 147h132v137H448z" stroke-width="8"/>
+            <path d="M467 150v131m30-131v131m30-131v131m30-131v131" stroke="#29182e" stroke-width="18"/>
+            <path d="M467 150v131m30-131v131m30-131v131m30-131v131" stroke="url(#candy-bars)" stroke-width="12"/>
+            <path d="M503 221v-8a10 10 0 0 1 20 0v8" stroke-width="5"/>
+            <rect x="500" y="220" width="26" height="24" rx="5" fill="#ffc86b" stroke-width="5"/>
+          </g>
+          <g class="gs-scene-sugar" stroke="#24162f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M612 246l-10 32h-18m58-37 8 32h18m-71-75-27 18" />
+            <path d="m581 170 49-32 48 19-45 34z" fill="#fff7e5"/>
+            <path d="m581 170 52 21v63l-52-22z" fill="#e4c2cf"/>
+            <path d="m633 191 45-34v62l-45 35z" fill="#be92b2"/>
+            <path d="m590 191 10 9m9-5 12 1m-25 19q9-3 17 6" />
+          </g>
+          <g class="gs-scene-broccoli" stroke="#24162f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M172 244l-11 48h-17m54-48 12 45h18"/>
+            <path d="M168 189h37l7 64h-52z" fill="#a9d85d"/>
+            <path d="M145 200c-31-9-22-43 5-47-4-32 37-42 53-19 29-17 57 11 45 34 18 19-3 47-25 43z" fill="#55be6f"/>
+            <path d="m166 183 11 5m14-4 11-6m-30 21q10 8 18-1" />
+            <path d="M200 225l29-10" />
+            <path class="gs-scene-bat" d="m225 219 29-62 24-44q8-13 18-6t3 19l-64 99z" fill="#ffc477"/>
+          </g>
+          <g class="gs-scene-water" stroke="#24162f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m281 258-6 32h-15m63-32 8 31h17m-22-64 30-14" />
+            <path d="M301 159c-13 22-41 53-41 77a41 41 0 0 0 82 0c0-24-28-55-41-77z" fill="#7bdaef"/>
+            <path d="M281 218l8 3m17 0 8-6m-23 18q8 8 17-1" />
+            <g class="gs-scene-cuffs" stroke="#423454" fill="#f3f4fc">
+              <circle cx="363" cy="204" r="11"/><circle cx="387" cy="205" r="11"/>
+              <path d="M374 204h2" />
+            </g>
+          </g>
+          <g class="gs-scene-impact">
+            <path d="m413 120 28 47 63-38-20 58 69 4-59 29 45 50-65-18-19 54-20-55-57 29 22-54-60-16 60-20-23-49 45 37z" fill="#ffc76b" stroke="#24162f" stroke-width="8"/>
+            <path d="m425 177-17 32h27l-7 38 48-54h-30l19-29z" fill="#fb536e" stroke="#24162f" stroke-width="5" />
+          </g>
+          <g class="gs-scene-escape">
+            <path d="M545 231h51m-37 16h32m-50 11h32" stroke="#fff3dc" stroke-width="5" stroke-linecap="round"/>
+            <use href="#rescue-glu" x="618" y="223"/>
+          </g>
+          <g class="gs-scene-escape" fill="#fff0cb">
+            <path d="M653 156l9-17 8 14-9 19zM683 179l16-8 3 13-17 5zM624 151l-10-14 10-7 10 16z"/>
           </g>
         </svg>
         <div class="gs-scene-title">
