@@ -5,30 +5,34 @@ type Point = { x: number; y: number };
 const dockKey = "gs.pet.tucked";
 const fit = (v: number, max: number) => Math.max(8, Math.min(v, max - 80));
 
-function Cat({ asleep }: { asleep: boolean }) {
+function Glu({ asleep }: { asleep: boolean }) {
   return (
-    <svg viewBox="0 0 80 76" aria-hidden="true" shapeRendering="crispEdges">
-      <ellipse cx="40" cy="69" rx="24" ry="3" fill="#222a37" opacity=".18" />
-      <g className="pet-cat" strokeLinejoin="round">
-        <path className="pet-tail" d="M51 63h9v-4h5V47h-4v-8h4v-3h6v5h3v17h-4v7h-8v3H51z" fill="#344351" stroke="#172937" strokeWidth="2" />
-        <path d="M20 43h33v5h5v10h3v8h-5v3H43v-4H29v4H16v-4h-2V54h3v-7h3z" fill="#354757" stroke="#172937" strokeWidth="2" />
-        <path d="M23 49h19v6h-4v8H25v-6h-3zM17 64h10v4H17zm27 0h11v4H44z" fill="#fff0d8" />
-        <g className="pet-head">
-          <path d="M14 37V13h3V8h4l11 10h11L54 7h4v23h3v12h-4v6h-8v4H23v-3h-8v-6h-4v-6z" fill="#354757" stroke="#172937" strokeWidth="2.5" />
-          <path d="M18 14l8 8h-8zm35 0v8h-7z" fill="#eea996" />
-          <path d="M30 26h8v5h4v6h7v8h-6v4H26v-3h-7v-7h7v-5h4z" fill="#fff0d8" />
-          {asleep ? <path d="M19 34h7m15 0h7" stroke="#172937" strokeWidth="3" /> :
-            <g className="pet-eyes" fill="#172937"><path d="M20 29h6v8h-6zm21 0h6v8h-6z"/><path d="M20 29h2v2h-2zm21 0h2v2h-2z" fill="white"/></g>}
-          <path d="M31 38h7l-3.5 4z" fill="#b85c61" />
-          <path d="M34 42v2h-4m5 0h4" fill="none" stroke="#354757" strokeWidth="1.5" />
-          <path d="M9 37l9 2m-10 4h10m32-5l12-2m-12 7h13" stroke="#263849" strokeWidth="1.5" />
-          <path d="M18 48l15 3 20-4-2 6-13 3-7 9-5-10-8-3z" fill="#e45858" stroke="#793f46" strokeWidth="1.5" />
+    <svg viewBox="-38 -83 78 99" aria-hidden="true" stroke="#30282a" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="2" cy="10" rx="21" ry="3" fill="#30282a" opacity=".16" stroke="none" />
+      <path d="M-9 -12l-2 17m19-17 4 17" fill="none" strokeWidth="4" />
+      <g fill="#fff0c9" strokeWidth="2.6">
+        <ellipse cx="-10" cy="6" rx="8" ry="3.8" />
+        <ellipse cx="14" cy="6" rx="8" ry="3.8" />
+      </g>
+      <g className="pet-body">
+        <path d="M-23 -28 Q-24 -39 -13 -53 Q-2 -65 0 -78 Q7 -66 20 -48 Q33 -26 19 -15 Q0 -1 -17 -15 Q-23 -20 -23 -28Z" fill="#ed5458" strokeWidth="3" />
+        <path d="M-19 -29 Q-22 -42 -5 -58 Q-12 -45 -12 -35 Q-14 -28 -19 -29Z" fill="#ffaca0" stroke="none" />
+        {asleep ? <path d="M-8 -33q4 4 9 0m3 0q4 4 9 0" fill="none" strokeWidth="2" /> :
+          <g className="pet-eyes" strokeWidth="1.5" fill="#fffdf5">
+            <ellipse cx="-3" cy="-33" rx="5.9" ry="6.2" />
+            <ellipse cx="9" cy="-33" rx="5.9" ry="6.2" />
+            <path d="M-1 -33v2m12-2v2" strokeWidth="3" />
+          </g>}
+        <path d={asleep ? "M0 -22q4 2 8 -1" : "M-1 -24q6 7 13 -2q-2 13 -13 2Z"} fill={asleep ? "none" : "#30282a"} strokeWidth="1.8" />
+        <g fill="#fff0c9" strokeWidth="2.5">
+          <path d="M-18 -27l-8 9" strokeWidth="4" />
+          <ellipse cx="-26" cy="-18" rx="4.5" ry="4" />
+          <g className="pet-hand"><path d="M20 -26l9 -7" strokeWidth="4" /><ellipse cx="30" cy="-34" rx="5" ry="4.5" /></g>
         </g>
       </g>
     </svg>
   );
 }
-
 export default function PocketPet() {
   const [tucked, setTucked] = useState(() => {
     try { return localStorage.getItem(dockKey) === "1"; } catch { return false; }
@@ -79,8 +83,8 @@ export default function PocketPet() {
   return (
     <div ref={wrap} className={'pocket-pet' + (tucked ? ' tucked' : '')}
       style={pos ? { left: pos.x, top: pos.y, bottom: "auto" } : undefined}>
-      <button ref={button} type="button" className="pet-button" aria-label={tucked ? "Wake Pip" : "Play with Pip"}
-        title={tucked ? "Wake Pip" : "Pip · tap to play, drag to move"} aria-expanded={open}
+      <button ref={button} type="button" className="pet-button" aria-label={tucked ? "Wake Glu" : "Play with Glu"}
+        title={tucked ? "Wake Glu" : "Glu · tap to play, drag to move"} aria-expanded={open}
         onPointerDown={e => {
           suppressClick.current = false;
           if (tucked || !e.isPrimary || e.button !== 0) return;
@@ -94,11 +98,11 @@ export default function PocketPet() {
           if (tucked) tuck(false);
           else { setOpen(!open); setHops(v => v + 1); }
         }}>
-        <span key={hops} className={hops && !tucked ? "pet-hop" : ""}><Cat asleep={tucked} /></span>
+        <span key={hops} className={hops && !tucked ? "pet-hop" : ""}><Glu asleep={tucked} /></span>
       </button>
       {open && <div className={'pet-controls' + (pos && pos.y < 135 ? ' below' : '')}
         style={pos && pos.x > innerWidth - 165 ? { right: 0, left: "auto" } : undefined}>
-        <strong>Pip</strong>
+        <strong>Glu</strong>
         <button type="button" onClick={() => setHops(v => v + 1)}>Play fetch <span aria-hidden="true">↗</span></button>
         <button type="button" onClick={() => tuck(true)}>Tuck away</button>
       </div>}
