@@ -6,6 +6,7 @@ import { useArticle, useNews, useNewsCategories } from "@/api/hooks";
 import type { NewsArticle } from "@/api/types";
 import { PageStyle } from "@/components/template/PageStyle";
 import { TopBar } from "@/components/template/TopBar";
+import { Spinner } from "@/components/template/ui";
 import { NewsCss } from "@/template/css";
 import { NewsView } from "@/template/News.view";
 
@@ -92,7 +93,7 @@ function Article({ slug }: { slug: string }) {
       <TopBar />
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "32px 20px 64px", display: "flex", flexDirection: "column", gap: 20 }}>
         <Link to="/news" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", minHeight: 44, fontWeight: 600 }}>← All news</Link>
-        {isLoading && <p role="status">Loading article…</p>}
+        {isLoading && <Spinner label="Loading article" />}
         {error && <p role="alert">This article could not be found.</p>}
         {article && (
           <article style={{ display: "flex", flexDirection: "column", gap: 18, animation: "rise .5s both" }}>

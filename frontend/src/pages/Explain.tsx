@@ -6,6 +6,7 @@ import { useChatStatus, useExplanation, useWhatIf } from "@/api/hooks";
 import type { ExplainDriver, Explanation, SimulatorLever } from "@/api/types";
 import { PageStyle } from "@/components/template/PageStyle";
 import { TopBar } from "@/components/template/TopBar";
+import { Spinner } from "@/components/template/ui";
 import { BAND_TEXT } from "@/lib/plain";
 import { Markdownish } from "@/lib/markdown";
 import { useCountUp } from "@/lib/motion";
@@ -31,7 +32,7 @@ export default function Explain() {
           </p>
         </header>
 
-        {isLoading && <p role="status" style={{ color: "#4B5B6E" }}>Working out your explanation… this takes a few seconds.</p>}
+        {isLoading && <Spinner label="Working out your explanation" />}
         {error && <p role="alert" style={{ color: "#8E1626" }}>Could not explain your score right now. {error.message}</p>}
         {data && <Loaded data={data} />}
       </main>

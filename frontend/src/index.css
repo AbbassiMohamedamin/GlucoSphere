@@ -186,6 +186,28 @@ input, select, textarea {
 }
 .gs-account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px; }
 
+#root > .gs-splash { animation: none; }
+.gs-loading {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 36px 16px;
+  color: #4b5b6e;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.gs-loading-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #e4f0ff;
+  color: #1657c4;
+  animation: gs-beat 1.6s ease-in-out infinite;
+}
+
 .gs-assistant-history { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .gs-assistant-history-list { list-style: none; padding: 0; margin: 0; }
 .gs-assistant-history-list li { display: flex; gap: 8px; margin-top: 6px; }

@@ -9,6 +9,8 @@
  */
 
 import type { CSSProperties, ReactNode } from "react";
+import { BrandMark } from "./TopBar";
+import { Icon } from "./Icons";
 
 export const INK = "#0B1F33";
 export const INK_MUTED = "#4B5B6E";
@@ -340,9 +342,23 @@ export function ArrowRow({
 
 export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
-    <p role="status" style={{ ...subStyle, padding: "24px 0" }}>
-      {label}…
-    </p>
+    <div className="gs-loading" role="status">
+      <span className="gs-loading-icon"><Icon name="activity" size={24} /></span>
+      <span>{label}…</span>
+    </div>
+  );
+}
+
+export function LoadingScreen({ label }: { label: string }) {
+  return (
+    <div className="gs-splash" role="status">
+      <div className="gs-splash-content">
+        <span className="gs-splash-mark"><BrandMark /></span>
+        <strong className="gs-splash-name">GlucoSphere</strong>
+        <span className="gs-splash-track" aria-hidden="true" />
+        <span className="gs-splash-label">{label}…</span>
+      </div>
+    </div>
   );
 }
 

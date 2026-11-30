@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useAuth } from "@/app/auth";
 import { Guide } from "@/components/template/Guide";
 import { useScrollReveal } from "@/lib/motion";
-import { Spinner } from "@/components/template/ui";
+import { LoadingScreen } from "@/components/template/ui";
 
 import Landing from "@/pages/Landing";
 import SignIn from "@/pages/SignIn";
@@ -35,11 +35,7 @@ function Protected({
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="min-h-screen grid place-items-center">
-        <Spinner label="Checking your session" />
-      </div>
-    );
+    return <LoadingScreen label="Checking your session" />;
   }
   if (!user) {
     // Remember where they were headed so sign-in can return them there.
@@ -54,11 +50,7 @@ function Protected({
 function PublicOnly({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) {
-    return (
-      <div className="min-h-screen grid place-items-center">
-        <Spinner label="Loading" />
-      </div>
-    );
+    return <LoadingScreen label="Checking your session" />;
   }
   return user ? <Navigate to="/dashboard" replace /> : <>{children}</>;
 }
